@@ -1,0 +1,1 @@
+{ "name": "rutina-t12-cadera", "private": true, "scripts": { "check": "node tools/check-poses.js", "shots": "node tools/screenshots.js" }, "devDependencies": { "three": "0.128.0", "puppeteer-core": "^24.0.0" } }

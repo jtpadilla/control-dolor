@@ -1,0 +1,39 @@
+# Dominio: plan de recuperación por fases
+
+Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientativas.
+
+| Fase | Semanas | Diario | 3 días/semana | Criterio para avanzar |
+|---|---|---|---|---|
+| 1. Calmar y recuperar movimiento | 1–2 | Movilidad + estiramientos (~10 min), micropausas, caminar 20–30 min | — | Menos molestia, más soltura |
+| 2. Estabilizar | 3–4 | Movilidad | Estabilidad: bird-dog, dead bug, puente, plancha lateral con rodillas | Técnica controlada sin dolor |
+| 3. Fortalecer | 5–8 | Movilidad | Estabilidad + fuerza: remo con banda, Y-T-W, superman, retracción escapular. Sesión de 20–25 min: 5 de movilidad, luego estabilidad, luego fuerza | Ejercicios fáciles → progresar |
+| Mantenimiento | 8+ | Movilidad + micropausas | Fuerza y estabilidad 2–3 veces/semana + actividad que guste (natación, gimnasio, caminar) | — |
+
+## Fase 1: ejercicios
+
+- **Movilidad:** gato-vaca, libro abierto, rotación torácica.
+- **Estiramientos:** psoas, postura del niño lateral.
+- **Pausas:** extensión de pie con manos en la nuca cada 30–45 min.
+
+## Ejercicios de cadera por fase
+
+La cadera tiene sus propias tres fases. Se avanza igual: por síntomas, no por fecha.
+
+| Fase de cadera | Ejercicios |
+|---|---|
+| 1. Descarga y alivio | Tracción lateral con banda, tracción axial boca arriba, deslizamiento del ciático (opcional), inclinación lateral de pie |
+| 2. Estabilizadores | Puente con miniband, abducción tumbado de lado, pasos laterales con miniband, almeja |
+| 3. Integración funcional | Peso muerto rumano a una pierna asistido, plancha lateral con rodillas, marcha con paso cómodo |
+
+Si el cuadrado lumbar de un lado está cargado, la plancha lateral se hace solo apoyado sobre el lado contrario hasta consultarlo con el fisio.
+
+## Progresión (fase 3)
+
+- Más repeticiones.
+- Banda más dura.
+- Más segundos de plancha.
+
+## Seguimiento
+
+- Anotar una vez por semana la molestia de 0 a 10.
+- Sin mejoría en 3–4 semanas, o si la molestia vuelve una y otra vez: valoración presencial con un fisio.

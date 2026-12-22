@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutina para la zona T12 y la cadera</title>
+<meta name="claude:search" content="Aplicación con un monigote 3D animado que muestra, uno a uno, ejercicios de movilidad, estiramiento, estabilidad y fuerza para la zona dorsolumbar. Se elige un ejercicio de la lista, se ve la animación en bucle con la fase actual y se lee la dosis y los pasos. Aspecto sobrio en blanco y negro con suelo gris; parecido a un visor de ejercicios de fisioterapia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#121212,#ecece8);--soft:light-dark(#5c5c58,#a7a7a1);--line:light-dark(#d8d8d4,#3a3a37);--floor:light-dark(#e4e4e0,#262624);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.1}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:16px 16px 12px;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+header h1{font-size:clamp(26px,5vw,36px)}
+header p{margin:0;color:var(--soft);font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:0 32px;padding:0 0 32px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:0 16px 40px}.stage{position:sticky;top:12px;align-self:start}}
+</style>
+<header>
+  <h1>Rutina para la zona T12 y la cadera</h1>
+  <p>Arrastra el monigote para girar la vista</p>
+</header>
+<div class="wrap">
+<style>
+.stage{position:relative;background:var(--floor);height:min(58vh,560px);min-height:300px}
+@media(min-width:900px){.stage{height:min(78vh,680px)}}
+#c{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#c:active{cursor:grabbing}
+.phase{position:absolute;left:12px;top:12px;font-weight:500;font-size:15px;background:var(--bg);padding:6px 10px;pointer-events:none}
+.legend{position:absolute;right:12px;top:12px;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--soft);pointer-events:none}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--mark);border:1px solid #0003}
+.ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:10px}
+.ctrl button{min-width:44px;height:44px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0 10px;font-size:14px}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl svg{width:18px;height:18px;fill:currentColor}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}
+</style>
+<section class="stage" aria-label="Animación del ejercicio">
+  <canvas id="c" aria-label="Monigote 3D haciendo el ejercicio"></canvas>
+  <div class="loading" id="loading">Cargando el visor 3D…</div>
+  <div class="phase" id="phase"></div>
+  <div class="legend"><i></i>Zona T12</div>
+  <div class="ctrl">
+    <button id="prev" aria-label="Ejercicio anterior"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+    <button id="play" aria-label="Pausar"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button id="next" aria-label="Ejercicio siguiente"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+    <button id="speed" aria-label="Cambiar velocidad">1×</button>
+    <button id="reset" aria-label="Recentrar la vista"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+  </div>
+</section>
+<div class="side">
+<style>
+.info{padding:20px 16px 8px}
+.cat{color:var(--soft);font-size:14px;margin:0 0 4px}
+.info h2{font-size:clamp(28px,5vw,40px)}
+.dose{font-size:18px;font-weight:500;margin:10px 0 4px}
+.info ol{margin:12px 0 0;padding-left:22px;max-width:64ch}
+.info li{margin:0 0 6px}
+.warn{margin:12px 0 0;font-weight:500;max-width:64ch}
+.list{padding:16px}
+.list h3{font-size:14px;color:var(--soft);margin:18px 0 6px;font-weight:500}
+.list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:48px;cursor:pointer}
+.list button span{color:var(--soft);font-size:14px;text-align:right}
+.list button[aria-current=true]{font-weight:700}
+.list button[aria-current=true]::before{content:"";width:4px;align-self:stretch;background:var(--ink);margin-right:-4px}
+.list button:hover{background:var(--floor)}
+.note{margin:20px 16px 0;padding-top:14px;border-top:1px solid var(--ink);font-size:14px;color:var(--soft);max-width:64ch}
+</style>
+<section class="info" aria-live="polite">
+  <p class="cat" id="cat"></p>
+  <h2 id="name"></h2>
+  <p class="dose" id="dose"></p>
+  <ol id="steps"></ol>
+  <p class="warn" id="warn" hidden></p>
+</section>
+<nav class="list" id="list" aria-label="Ejercicios"></nav>
+<p class="note">Muévete sin dolor: notar tirantez es normal, pero para si pasa de una molestia leve o si notas dolor o pinzamiento en la ingle. Consulta con un médico o fisio si notas hormigueo, adormecimiento o pérdida de fuerza en las piernas, o si no mejoras en 2–4 semanas.</p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="rig.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const EX = T12.EX, cats = [...new Set(EX.map(e => e.cat))];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+$('list').innerHTML = cats.map(c => `<h3>${esc(c)}</h3>` + EX.filter(e => e.cat === c).map(e =>
+  `<button data-id="${e.id}">${esc(e.name)}<span>${esc(e.dose)}</span></button>`).join('')).join('');
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, playing = !reduce, speed = 1, time = 0, at0 = null, propObjs = [];
+
+// Escena
+const canvas = $('c'), stage = canvas.parentElement;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 60);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x888884, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.7);
+sun.position.set(2.5, 5, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.5, far: 12 });
+sun.shadow.radius = 4;
+scene.add(sun, sun.target);
+const floorMat = new THREE.MeshBasicMaterial();
+const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 48), floorMat);
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const shadowMat = new THREE.ShadowMaterial({ opacity: 0.16 });
+const shade = new THREE.Mesh(new THREE.CircleGeometry(12, 48), shadowMat);
+shade.rotation.x = -Math.PI / 2; shade.position.y = 0.013; shade.receiveShadow = true; scene.add(shade);
+const matMat = new THREE.MeshBasicMaterial();
+const mat = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.012, 1.9), matMat);
+mat.position.y = 0.006; scene.add(mat);
+
+const mats = {
+  body: new THREE.MeshStandardMaterial({ roughness: 0.55 }),
+  joint: new THREE.MeshStandardMaterial({ roughness: 0.45 }),
+  head: new THREE.MeshStandardMaterial({ roughness: 0.5 }),
+  mark: new THREE.MeshStandardMaterial({ color: 0xffe600, emissive: 0x5a5000, roughness: 0.4 }),
+  prop: new THREE.MeshStandardMaterial({ roughness: 0.8 })
+};
+const rig = T12.build(THREE, mats);
+scene.add(rig.root);
+const bandMat = new THREE.LineBasicMaterial();
+
+function themeColors() {
+  const cs = getComputedStyle(stage), bs = getComputedStyle(document.body);
+  const floorC = new THREE.Color(cs.backgroundColor), ink = new THREE.Color(bs.color);
+  const dark = floorC.getHSL({}).l < 0.4;
+  scene.background = floorC; floorMat.color = floorC;
+  matMat.color = floorC.clone().offsetHSL(0, 0, dark ? 0.05 : -0.06);
+  shadowMat.opacity = dark ? 0.35 : 0.16;
+  mats.body.color = ink.clone(); mats.head.color = ink.clone();
+  mats.joint.color = ink.clone().lerp(floorC, 0.35);
+  mats.prop.color = new THREE.Color(dark ? 0x8a8a84 : 0x9a9a94);
+  bandMat.color = new THREE.Color(dark ? 0xd0d0ca : 0x3a3a37);
+}
+themeColors();
+new MutationObserver(themeColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeColors);
+
+// Cámara orbital
+const cam = { az: 60, el: 15, dist: 3, target: new THREE.Vector3(0, 0.5, 0), base: null };
+function placeCamera() {
+  const a = cam.az * Math.PI / 180, e = cam.el * Math.PI / 180;
+  camera.position.set(cam.target.x + Math.sin(a) * Math.cos(e) * cam.dist, cam.target.y + Math.sin(e) * cam.dist, cam.target.z + Math.cos(a) * Math.cos(e) * cam.dist);
+  camera.lookAt(cam.target);
+}
+const pointers = new Map(); let pinch0 = 0, dist0 = 0;
+canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId);
+  if (pointers.size === 2) { const [p, q] = [...pointers.values()]; pinch0 = Math.hypot(p.x - q.x, p.y - q.y); dist0 = cam.dist; } });
+canvas.addEventListener('pointermove', e => {
+  const p = pointers.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (pointers.size === 1) { cam.az -= dx * 0.45; if (e.pointerType === 'mouse') cam.el = Math.min(80, Math.max(2, cam.el + dy * 0.3)); }
+  else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) cam.dist = Math.min(8, Math.max(1.2, dist0 * pinch0 / d)); }
+  placeCamera(); if (!playing) render();
+});
+const up = e => { pointers.delete(e.pointerId); pinch0 = 0; };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.min(8, Math.max(1.2, cam.dist * Math.exp(e.deltaY * 0.001))); placeCamera(); if (!playing) render(); }, { passive: false });
+
+// Ejercicio
+const v = new THREE.Vector3();
+const wp = n => rig.J[n].getWorldPosition(new THREE.Vector3());
+function poseAt(ex, t) {
+  const ks = ex.keys, total = ks.reduce((s, k) => s + k.t + k.h, 0);
+  t = ((t % total) + total) % total;
+  for (let i = 0; i < ks.length; i++) {
+    const k = ks[i], prev = ks[(i - 1 + ks.length) % ks.length];
+    if (t < k.t) { const u = t / k.t, s = u * u * (3 - 2 * u); return { p: T12.lerpPose(prev.p, k.p, s), lab: k.lab }; }
+    t -= k.t;
+    if (t < k.h) return { p: k.p, lab: k.lab };
+    t -= k.h;
+  }
+  return { p: ks[0].p, lab: ks[0].lab };
+}
+function pose(ex, p) { T12.apply(THREE, rig, p); return T12.settle(THREE, rig, ex.anchor, at0, ex.ground); }
+
+function clearProps() { propObjs.forEach(o => scene.remove(o)); propObjs = []; }
+function addProp(o) { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); propObjs.push(o); return o; }
+let band = null, lines = [];
+function addLine(o) {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+  lines.push(Object.assign({ line: addProp(new THREE.Line(g, bandMat)) }, o));
+}
+function buildProps(ex) {
+  clearProps(); band = null; lines = [];
+  // Banda de tracción: de un punto del cuerpo a un poste fijo
+  if (ex.tether) {
+    const t = ex.tether;
+    pose(ex, ex.keys[t.key || 0].p);
+    const a = wp(t.pt), d = t.dir === 'leg' ? a.clone().sub(wp('hipR')).normalize() : new THREE.Vector3(...t.dir);
+    const tip = a.clone().addScaledVector(d, t.len);
+    const post = addProp(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, tip.y + 0.08, 12), mats.prop));
+    post.position.set(tip.x, (tip.y + 0.08) / 2, tip.z);
+    addLine({ a: t.pt, tip });
+    pose(ex, ex.keys[0].p);
+  }
+  // Miniband: goma entre dos puntos del cuerpo
+  if (ex.loop) addLine({ a: ex.loop[0], b: ex.loop[1] });
+  if (ex.prop === 'roller') {
+    const s = wp('scap'), r = Math.max(0.045, (s.y - 0.04) / 2);
+    const m = addProp(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.55, 24), mats.prop));
+    m.rotation.z = Math.PI / 2; m.position.set(s.x, r, s.z);
+  }
+  if (ex.prop === 'stool') {
+    const p = wp('pelvis'), h = p.y - 0.07;
+    const m = addProp(new THREE.Mesh(new THREE.BoxGeometry(0.42, h, 0.38), mats.prop));
+    m.position.set(p.x, h / 2, p.z + 0.02);
+  }
+  if (ex.prop === 'band') {
+    const a = wp('handL'), b = wp('handR'), y = (a.y + b.y) / 2, z = (a.z + b.z) / 2 + 0.85;
+    const post = addProp(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, y + 0.25, 12), mats.prop));
+    post.position.set(0, (y + 0.25) / 2, z);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    band = { line: addProp(new THREE.Line(g, bandMat)), tip: new THREE.Vector3(0, y, z) };
+  }
+}
+function updateProps() {
+  for (const l of lines) {
+    const arr = l.line.geometry.attributes.position, a = wp(l.a), b = l.b ? wp(l.b) : l.tip;
+    arr.array.set([a.x, a.y, a.z, b.x, b.y, b.z]); arr.needsUpdate = true;
+  }
+  if (!band) return;
+  const a = wp('handL'), b = wp('handR'), t = band.tip, arr = band.line.geometry.attributes.position;
+  arr.array.set([a.x, a.y, a.z, t.x, t.y, t.z, b.x, b.y, b.z]); arr.needsUpdate = true;
+}
+
+function frameView(ex) {
+  at0 = null; at0 = pose(ex, ex.keys[0].p);
+  buildProps(ex);
+  const box = new THREE.Box3();
+  for (const k of ex.keys) { pose(ex, k.p); for (const [o] of rig.pts) box.expandByPoint(o.getWorldPosition(v)); }
+  propObjs.forEach(o => box.expandByObject(o));
+  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  cam.target.copy(c); cam.target.y = Math.max(c.y, 0.3);
+  const vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  cam.dist = Math.min(8, (r * 1.08 + 0.15) / Math.sin(Math.min(vf, hf) / 2));
+  cam.az = ex.view[0]; cam.el = ex.view[1]; cam.base = { az: cam.az, el: cam.el, dist: cam.dist };
+  mat.visible = !ex.noMat;
+  const mc = box.getCenter(new THREE.Vector3()), ms = box.getSize(new THREE.Vector3());
+  const along = ms.x > ms.z; mat.rotation.y = along ? Math.PI / 2 : 0; mat.position.set(mc.x, 0.006, mc.z);
+  sun.position.set(c.x + 2.5, 5, c.z + 3); sun.target.position.copy(c);
+  placeCamera();
+}
+
+function select(i, keepTime) {
+  cur = (i + EX.length) % EX.length;
+  const ex = EX[cur];
+  $('cat').textContent = ex.cat;
+  $('name').textContent = ex.name;
+  $('dose').textContent = ex.dose;
+  $('steps').innerHTML = ex.steps.map(s => `<li>${esc(s)}</li>`).join('');
+  $('warn').textContent = ex.warn || ''; $('warn').hidden = !ex.warn;
+  document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-current', b.dataset.id === ex.id));
+  if (!keepTime) time = reduce ? ex.keys[0].t + ex.keys[0].h + ex.keys[1].t : 0;
+  frameView(ex);
+  if (location.hash.slice(1) !== ex.id) history.replaceState(null, '', '#' + ex.id);
+  window.claude?.hot?.snapshot?.(() => ({ id: EX[cur].id, time }));
+  render();
+}
+
+function render() {
+  const ex = EX[cur], s = poseAt(ex, time);
+  pose(ex, s.p); updateProps();
+  $('phase').textContent = s.lab;
+  renderer.render(scene, camera);
+}
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (EX[cur]) frameView(EX[cur]);
+  render();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage);
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) { time += dt * speed; render(); }
+  requestAnimationFrame(loop);
+}
+
+function setPlaying(p) {
+  playing = p;
+  $('play').setAttribute('aria-label', p ? 'Pausar' : 'Reproducir');
+  $('playIcon').innerHTML = p ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+}
+$('play').addEventListener('click', () => setPlaying(!playing));
+$('prev').addEventListener('click', () => select(cur - 1));
+$('next').addEventListener('click', () => select(cur + 1));
+$('speed').addEventListener('click', () => { speed = speed === 1 ? 0.5 : 1; $('speed').textContent = speed === 1 ? '1×' : '0,5×'; });
+$('reset').addEventListener('click', () => { Object.assign(cam, cam.base); placeCamera(); render(); });
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; select(EX.findIndex(x => x.id === b.dataset.id)); if (innerWidth < 900) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+addEventListener('keydown', e => { if (e.target.closest('button') && e.key === ' ') return; if (e.key === 'ArrowLeft') select(cur - 1); if (e.key === 'ArrowRight') select(cur + 1); });
+addEventListener('hashchange', () => { const i = EX.findIndex(x => x.id === location.hash.slice(1)); if (i >= 0 && i !== cur) select(i); });
+
+function start(d) {
+  $('loading').remove();
+  const id = location.hash.slice(1) || d?.id;
+  const i = Math.max(0, EX.findIndex(x => x.id === id));
+  setPlaying(playing);
+  resize();
+  select(i, false);
+  if (d && d.id === EX[i].id && typeof d.time === 'number') time = d.time;
+  requestAnimationFrame(loop);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
