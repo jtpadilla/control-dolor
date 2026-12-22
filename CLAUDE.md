@@ -12,8 +12,9 @@ Lee la spec de dominio antes de tocar una feature. Si cambias el comportamiento,
 ## Estructura
 
 ```
-src/index.html        UI, escena Three.js, cámara orbital, línea de tiempo
+src/index.html        UI, escena Three.js, cámara orbital, línea de tiempo y pestaña Plan
 src/rig.js            Monigote (FK), posturas base y catálogo de ejercicios (EX)
+src/plan.js           Plan por fases: qué toca cada día, avisos y micropausas (sin DOM)
 tools/check-poses.js  Alturas y posiciones de las articulaciones en cada fase (Node)
 tools/screenshots.js  Capturas en móvil con Chrome headless (puppeteer-core)
 docs/specs/...        Specs

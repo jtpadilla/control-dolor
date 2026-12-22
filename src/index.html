@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rutina para la zona T12 y la cadera</title>
-<meta name="claude:search" content="Aplicación con un monigote 3D animado que muestra, uno a uno, ejercicios de movilidad, estiramiento, estabilidad y fuerza para la zona dorsolumbar. Se elige un ejercicio de la lista, se ve la animación en bucle con la fase actual y se lee la dosis y los pasos. Aspecto sobrio en blanco y negro con suelo gris; parecido a un visor de ejercicios de fisioterapia.">
+<meta name="claude:search" content="Aplicación con un monigote 3D animado que muestra, uno a uno, ejercicios de movilidad, estiramiento, estabilidad y fuerza para la zona dorsolumbar. Se elige un ejercicio de la lista, se ve la animación en bucle con la fase actual y se lee la dosis y los pasos. La pestaña Plan dice qué toca hoy según la fase, muestra la semana y registra la molestia semanal. Aspecto sobrio en blanco y negro con suelo gris; parecido a un visor de ejercicios de fisioterapia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -74,6 +74,26 @@ header p{margin:0;color:var(--soft);font-size:14px}
 .list button[aria-current=true]{font-weight:700}
 .list button[aria-current=true]::before{content:"";width:4px;align-self:stretch;background:var(--ink);margin-right:-4px}
 .list button:hover{background:var(--floor)}
+.tabs{display:flex;gap:24px;padding:20px 16px 0;border-bottom:1px solid var(--line);margin:16px 0 0}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;min-height:44px;cursor:pointer;color:var(--soft);margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.plan{padding:4px 16px 16px;max-width:64ch}
+.plan h3{font-size:14px;color:var(--soft);margin:22px 0 6px;font-weight:500}
+.plan p{margin:6px 0}
+.plan .soft{color:var(--soft);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.opts>span{min-width:76px}
+.opts button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:none;cursor:pointer}
+.opts button:hover{border-color:var(--ink)}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan .list{padding:0}
+.plan .list h3{margin-top:14px}
+.week{border-collapse:collapse;width:100%}
+.week th,.week td{text-align:left;padding:8px 4px;border-top:1px solid var(--line);font-weight:400;vertical-align:top}
+.week th{width:7em}
+.week tr[aria-current=date] th,.week tr[aria-current=date] td{font-weight:700}
+.advice{font-weight:700;border-top:1px solid var(--ink);padding-top:10px;margin-top:14px}
+#chart{display:block;width:100%;height:auto;margin-top:8px}
 .note{margin:20px 16px 0;padding-top:14px;border-top:1px solid var(--ink);font-size:14px;color:var(--soft);max-width:64ch}
 </style>
 <section class="info" aria-live="polite">
@@ -83,7 +103,36 @@ header p{margin:0;color:var(--soft);font-size:14px}
   <ol id="steps"></ol>
   <p class="warn" id="warn" hidden></p>
 </section>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tabList" aria-selected="true" aria-controls="list">Ejercicios</button>
+  <button role="tab" id="tabPlan" aria-selected="false" aria-controls="plan">Plan</button>
+</div>
 <nav class="list" id="list" aria-label="Ejercicios"></nav>
+<section class="plan" id="plan" aria-label="Plan de recuperación" hidden>
+  <h3>Fase actual</h3>
+  <div class="opts" id="optBack"><span>Espalda</span></div>
+  <div class="opts" id="optHip"><span>Cadera</span></div>
+  <p id="phaseInfo"></p>
+  <p class="soft">Se pasa de fase cuando baja la molestia, no por fecha.</p>
+  <h3>Días de estabilidad y fuerza</h3>
+  <div class="opts" id="optDays"></div>
+  <div id="advice"></div>
+  <h3 id="todayTitle"></h3>
+  <div class="list" id="today"></div>
+  <p id="todayExtra" class="soft"></p>
+  <h3>Pausa en el trabajo, cada 30–45 min</h3>
+  <p id="pauseInfo"></p>
+  <div class="list" id="pauseEx"></div>
+  <div class="opts" style="margin-top:10px"><button id="pauseBtn">He hecho la pausa</button></div>
+  <h3>Semana</h3>
+  <table class="week" id="week"></table>
+  <h3>Cómo estás hoy respecto a ayer</h3>
+  <div class="opts" id="optWorse"></div>
+  <h3>Molestia de esta semana, de 0 a 10</h3>
+  <div class="opts" id="optLog"></div>
+  <svg id="chart" viewBox="0 0 320 120" role="img" aria-label="Evolución semanal de la molestia"></svg>
+  <p class="soft" id="logInfo"></p>
+</section>
 <p class="note">Muévete sin dolor: notar tirantez es normal, pero para si pasa de una molestia leve o si notas dolor o pinzamiento en la ingle. Consulta con un médico o fisio si notas hormigueo, adormecimiento o pérdida de fuerza en las piernas, o si no mejoras en 2–4 semanas.</p>
 </div>
 </div>
@@ -321,6 +370,88 @@ function start(d) {
   requestAnimationFrame(loop);
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script src="plan.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const EX = T12.EX, byId = Object.fromEntries(EX.map(e => [e.id, e]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KEY = 'rutina-plan';
+// Estado en localStorage; si no está disponible, dura lo que la página
+let st = Object.assign({}, PLAN.DEF);
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+if (!Array.isArray(st.days)) st.days = PLAN.DEF.days.slice();
+if (!Array.isArray(st.log)) st.log = [];
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+const btn = (label, on, data, aria) => `<button aria-pressed="${on}" ${data}${aria ? ` aria-label="${esc(aria)}"` : ''}>${esc(label)}</button>`;
+const exList = ids => ids.filter(id => byId[id]).map(id => `<button data-id="${id}">${esc(byId[id].name)}<span>${esc(byId[id].dose)}</span></button>`).join('');
+function draw() {
+  const now = new Date(), d = PLAN.dow(now), p = PLAN.dayPlan(st, d), b = PLAN.BACK[st.back], h = PLAN.HIP[st.hip];
+  $('optBack').innerHTML = '<span>Espalda</span>' + [['1', '1'], ['2', '2'], ['3', '3'], ['m', 'Mantenimiento']].map(([v, l]) => btn(l, st.back === v, `data-back="${v}"`, l === v ? 'Espalda, fase ' + v : 'Espalda, mantenimiento')).join('');
+  $('optHip').innerHTML = '<span>Cadera</span>' + [['0', 'No'], ['1', '1'], ['2', '2'], ['3', '3']].map(([v, l]) => btn(l, st.hip === v, `data-hip="${v}"`, v === '0' ? 'Sin rutina de cadera' : 'Cadera, fase ' + v)).join('');
+  $('phaseInfo').innerHTML = `Espalda: <b>${esc(b.name)}</b> (${esc(b.weeks)}).` + (b.next ? ` Criterio para avanzar: ${esc(b.next.charAt(0).toLowerCase() + b.next.slice(1))}` : '') + (h ? `<br>Cadera: <b>${esc(h.name)}</b>.` : '');
+  $('optDays').innerHTML = PLAN.DAYS.map((n, i) => btn(n.slice(0, 1), st.days.includes(i), `data-day="${i}"`, n)).join('');
+  $('advice').innerHTML = PLAN.advice(st, now).map(t => `<p class="advice">${esc(t)}</p>`).join('');
+  $('todayTitle').textContent = 'Hoy, ' + PLAN.DAYS[d].toLowerCase();
+  $('today').innerHTML = '<h3>Todos los días</h3>' + exList(p.daily) +
+    (p.strengthDay ? '<h3>Hoy toca estabilidad y fuerza</h3>' + exList(p.days) : '');
+  const extra = [];
+  if (p.walk) extra.push('Camina 20–30 minutos.');
+  if (p.hasDays && !p.strengthDay) extra.push('Hoy no toca estabilidad ni fuerza.');
+  if (h && st.back === '1') extra.push('Con la rutina de cadera se omite la postura del niño lateral.');
+  $('todayExtra').textContent = extra.join(' ');
+  $('week').innerHTML = PLAN.DAYS.map((n, i) => `<tr${i === d ? ' aria-current="date"' : ''}><th scope="row">${n}</th><td>${esc(PLAN.daySummary(st, i).join(' · '))}</td></tr>`).join('');
+  const worse = st.worse === PLAN.iso(now);
+  $('optWorse').innerHTML = btn('Igual o mejor', !worse, 'data-worse="0"') + btn('Peor', worse, 'data-worse="1"');
+  const week = PLAN.weekOf(now), cur = st.log.find(e => e.week === week);
+  $('optLog').innerHTML = Array.from({ length: 11 }, (_, v) => btn(String(v), !!cur && cur.v === v, `data-log="${v}"`, 'Molestia ' + v)).join('');
+  $('pauseEx').innerHTML = exList(['extension-pie']);
+  drawChart(); drawPause();
+}
+function drawChart() {
+  const l = st.log.slice(-12), W = 320, H = 120, x0 = 22, x1 = W - 8, y0 = 10, y1 = H - 22;
+  const ink = 'currentColor', X = i => l.length < 2 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (l.length - 1), Y = v => y1 - (y1 - y0) * v / 10;
+  let s = [0, 5, 10].map(v => `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="${ink}" stroke-opacity=".18"/><text x="${x0 - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${ink}" fill-opacity=".6">${v}</text>`).join('');
+  if (l.length > 1) s += `<polyline fill="none" stroke="${ink}" stroke-width="2" points="${l.map((e, i) => X(i) + ',' + Y(e.v)).join(' ')}"/>`;
+  s += l.map((e, i) => `<circle cx="${X(i)}" cy="${Y(e.v)}" r="3.5" fill="${ink}"><title>Semana del ${esc(e.week)}: ${e.v}</title></circle>`).join('');
+  if (l.length) s += `<text x="${X(0)}" y="${H - 6}" font-size="11" fill="${ink}" fill-opacity=".6" text-anchor="${l.length < 2 ? 'middle' : 'start'}">${esc(l[0].week.slice(5).split('-').reverse().join('/'))}</text>`;
+  if (l.length > 1) s += `<text x="${X(l.length - 1)}" y="${H - 6}" font-size="11" fill="${ink}" fill-opacity=".6" text-anchor="end">${esc(l[l.length - 1].week.slice(5).split('-').reverse().join('/'))}</text>`;
+  $('chart').innerHTML = s;
+  $('chart').style.display = l.length ? '' : 'none';
+  $('logInfo').textContent = l.length ? 'Una nota por semana. Pulsa otra vez el número para borrar la de esta semana.' : 'Anota la molestia una vez por semana para ver la evolución.';
+}
+function drawPause() {
+  const p = PLAN.pauseState(st, Date.now());
+  $('pauseInfo').innerHTML = p.min === null ? 'Pulsa el botón al hacer una pausa y aquí verás cuánto llevas sentado.'
+    : p.due ? `<b>Toca pausa:</b> llevas ${p.min} min desde la última.${p.late ? ' Ya has pasado de 45 min.' : ''}`
+    : `Última pausa hace ${p.min} min.`;
+}
+$('plan').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const now = new Date();
+  if (t.dataset.id) { location.hash = t.dataset.id; if (innerWidth < 900) document.querySelector('.stage').scrollIntoView({ block: 'start' }); return; }
+  if (t.dataset.back) st.back = t.dataset.back;
+  else if (t.dataset.hip) st.hip = t.dataset.hip;
+  else if (t.dataset.day) { const i = +t.dataset.day; st.days = st.days.includes(i) ? st.days.filter(x => x !== i) : [...st.days, i].sort(); }
+  else if (t.dataset.worse) st.worse = t.dataset.worse === '1' ? PLAN.iso(now) : null;
+  else if (t.dataset.log) { const v = +t.dataset.log, w = PLAN.weekOf(now), cur = st.log.find(x => x.week === w); PLAN.setLog(st, w, cur && cur.v === v ? null : v); }
+  else if (t.id === 'pauseBtn') st.pause = Date.now();
+  else return;
+  save(); draw();
+});
+function tab(plan) {
+  $('tabPlan').setAttribute('aria-selected', plan); $('tabList').setAttribute('aria-selected', !plan);
+  $('plan').hidden = !plan; $('list').hidden = plan;
+  if (plan) draw();
+  try { sessionStorage.setItem(KEY + '-tab', plan ? 'plan' : 'list'); } catch (e) {}
+}
+$('tabPlan').addEventListener('click', () => tab(true));
+$('tabList').addEventListener('click', () => tab(false));
+setInterval(() => { if (!$('plan').hidden) drawPause(); }, 30000);
+let last = 'list'; try { last = sessionStorage.getItem(KEY + '-tab') || 'list'; } catch (e) {}
+tab(last === 'plan');
 }
 </script>
 </body>

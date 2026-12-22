@@ -25,6 +25,14 @@ La cadera tiene sus propias tres fases. Se avanza igual: por síntomas, no por f
 | 2. Estabilizadores | Puente con miniband, abducción tumbado de lado, pasos laterales con miniband, almeja |
 | 3. Integración funcional | Peso muerto rumano a una pierna asistido, plancha lateral con rodillas, marcha con paso cómodo |
 
+Cadencia de cadera (orientativa, sigue la tabla de clasificación de `ejercicios.md`; no viene pautada de origen):
+
+- **Fase 1:** todo a diario.
+- **Fase 2:** las dos tracciones a diario; el resto, los días de estabilidad y fuerza.
+- **Fase 3:** la marcha a diario; el resto, incluidos los ejercicios de la fase 2, los días de estabilidad y fuerza.
+
+En la espalda, «Movilidad» a diario son gato-vaca, libro abierto y rotación torácica en todas las fases.
+
 Si el cuadrado lumbar de un lado está cargado, la plancha lateral se hace solo apoyado sobre el lado contrario hasta consultarlo con el fisio.
 
 ## Progresión (fase 3)
