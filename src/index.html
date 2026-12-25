@@ -67,12 +67,20 @@ header p{margin:0;color:var(--soft);font-size:14px}
 .info ol{margin:12px 0 0;padding-left:22px;max-width:64ch}
 .info li{margin:0 0 6px}
 .warn{margin:12px 0 0;font-weight:500;max-width:64ch}
+.seq{display:flex;justify-content:space-between;gap:16px;padding:0 16px;border-bottom:1px solid var(--line)}
+.seq button{display:flex;flex-direction:column;justify-content:center;background:none;border:0;padding:8px 0;min-height:56px;cursor:pointer;text-align:left;font-weight:700;line-height:1.3}
+.seq button span{display:block;max-width:100%;font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seq button:hover b{text-decoration:underline}
+.seq b{font-weight:700}
+#seqNext{align-items:flex-end;text-align:right}
 .list{padding:16px}
-.list h3{font-size:14px;color:var(--soft);margin:18px 0 6px;font-weight:500}
+.list h3{font-size:17px;font-weight:700;margin:30px 0 0;padding:0 4px 8px;border-bottom:3px solid var(--ink)}
+.list h3:first-child{margin-top:8px}
+.list h3+button{border-top:0}
 .list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;min-height:48px;cursor:pointer}
 .list button span{color:var(--soft);font-size:14px;text-align:right}
-.list button[aria-current=true]{font-weight:700}
-.list button[aria-current=true]::before{content:"";width:4px;align-self:stretch;background:var(--ink);margin-right:-4px}
+.list button[aria-current=true]{font-weight:700;box-shadow:inset 4px 0 var(--ink);padding-left:16px}
+.list button[aria-current=true] span{font-weight:400}
 .list button:hover{background:var(--floor)}
 .tabs{display:flex;gap:24px;padding:20px 16px 0;border-bottom:1px solid var(--line);margin:16px 0 0}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;min-height:44px;cursor:pointer;color:var(--soft);margin-bottom:-1px}
@@ -96,6 +104,10 @@ header p{margin:0;color:var(--soft);font-size:14px}
 #chart{display:block;width:100%;height:auto;margin-top:8px}
 .note{margin:20px 16px 0;padding-top:14px;border-top:1px solid var(--ink);font-size:14px;color:var(--soft);max-width:64ch}
 </style>
+<nav class="seq" aria-label="Secuencia de ejercicios">
+  <button id="toList"><b id="toListLabel">Volver a la lista</b><span id="seqPos"></span></button>
+  <button id="seqNext"><b>Siguiente</b><span id="seqNextName"></span></button>
+</nav>
 <section class="info" aria-live="polite">
   <p class="cat" id="cat"></p>
   <h2 id="name"></h2>
@@ -106,6 +118,7 @@ header p{margin:0;color:var(--soft);font-size:14px}
 <div class="tabs" role="tablist">
   <button role="tab" id="tabList" aria-selected="true" aria-controls="list">Ejercicios</button>
   <button role="tab" id="tabPlan" aria-selected="false" aria-controls="plan">Plan</button>
+  <button role="tab" id="tabSos" aria-selected="false" aria-controls="sos">Emergencia</button>
 </div>
 <nav class="list" id="list" aria-label="Ejercicios"></nav>
 <section class="plan" id="plan" aria-label="Plan de recuperación" hidden>
@@ -133,6 +146,13 @@ header p{margin:0;color:var(--soft);font-size:14px}
   <svg id="chart" viewBox="0 0 320 120" role="img" aria-label="Evolución semanal de la molestia"></svg>
   <p class="soft" id="logInfo"></p>
 </section>
+<section class="plan" id="sos" aria-label="Ejercicios de emergencia" hidden>
+  <h3>Cuando se bloquea el lado derecho</h3>
+  <p>Estiramientos de glúteo para soltar el lumbar derecho y la presión en T12. Van de más suave a más exigente: para en cuanto afloje.</p>
+  <p>Empieza por el lado derecho. Entra despacio hasta notar tirantez, sin dolor y sin rebotes, y suelta el aire largo: cada exhalación afloja un poco más.</p>
+  <div class="list" id="sosList"></div>
+  <p class="advice">Si el dolor es distinto del habitual o no cede, o si notas hormigueo, pérdida de fuerza o dificultad para respirar, deja los ejercicios y pide atención médica.</p>
+</section>
 <p class="note">Muévete sin dolor: notar tirantez es normal, pero para si pasa de una molestia leve o si notas dolor o pinzamiento en la ingle. Consulta con un médico o fisio si notas hormigueo, adormecimiento o pérdida de fuerza en las piernas, o si no mejoras en 2–4 semanas.</p>
 </div>
 </div>
@@ -149,6 +169,11 @@ $('list').innerHTML = cats.map(c => `<h3>${esc(c)}</h3>` + EX.filter(e => e.cat 
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur = 0, playing = !reduce, speed = 1, time = 0, at0 = null, propObjs = [];
+// Secuencia activa: el catálogo entero o la lista del plan desde la que se eligió el ejercicio.
+// from es el id del contenedor de esa lista (list, today, pauseEx, sosList) y tab su pestaña (list, plan, sos).
+const ALL = { ids: EX.map(e => e.id), label: 'Todos', from: 'list', tab: 'list' };
+const TABS = { list: ['tabList', 'Volver a la lista'], plan: ['tabPlan', 'Volver al plan'], sos: ['tabSos', 'Volver a emergencia'] };
+let seq = ALL;
 
 // Escena
 const canvas = $('c'), stage = canvas.parentElement;
@@ -266,6 +291,10 @@ function buildProps(ex) {
     const m = addProp(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.55, 24), mats.prop));
     m.rotation.z = Math.PI / 2; m.position.set(s.x, r, s.z);
   }
+  if (ex.prop === 'ball') {
+    const h = wp('hipR'), m = addProp(new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), mats.prop));
+    m.position.set(h.x, 0.045, h.z);
+  }
   if (ex.prop === 'stool') {
     const p = wp('pelvis'), h = p.y - 0.07;
     const m = addProp(new THREE.Mesh(new THREE.BoxGeometry(0.42, h, 0.38), mats.prop));
@@ -315,13 +344,40 @@ function select(i, keepTime) {
   $('dose').textContent = ex.dose;
   $('steps').innerHTML = ex.steps.map(s => `<li>${esc(s)}</li>`).join('');
   $('warn').textContent = ex.warn || ''; $('warn').hidden = !ex.warn;
-  document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-current', b.dataset.id === ex.id));
+  if (!seq.ids.includes(ex.id)) seq = ALL;
+  const pos = seq.ids.indexOf(ex.id), nx = EX.find(x => x.id === seq.ids[(pos + 1) % seq.ids.length]);
+  $('toListLabel').textContent = TABS[seq.tab][1];
+  $('seqPos').textContent = `${pos + 1} de ${seq.ids.length} · ${seq.label}`;
+  $('seqNextName').textContent = nx.name;
+  mark();
   if (!keepTime) time = reduce ? ex.keys[0].t + ex.keys[0].h + ex.keys[1].t : 0;
   frameView(ex);
   if (location.hash.slice(1) !== ex.id) history.replaceState(null, '', '#' + ex.id);
   window.claude?.hot?.snapshot?.(() => ({ id: EX[cur].id, time }));
   render();
 }
+
+// Marca el ejercicio actual en todas las listas (catálogo y plan)
+function mark() { document.querySelectorAll('.list button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EX[cur].id)); }
+// Avanza o retrocede dentro de la secuencia activa (circular)
+function step(d) {
+  const n = seq.ids.length, pos = seq.ids.indexOf(EX[cur].id);
+  select(EX.findIndex(x => x.id === seq.ids[(pos + d + n) % n]));
+}
+// Elige un ejercicio desde una lista y sube al visor en móvil
+function go(id, s) {
+  const i = EX.findIndex(x => x.id === id); if (i < 0) return;
+  seq = s || ALL; select(i);
+  if (innerWidth < 900) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+// Vuelve al ejercicio actual dentro de la lista de la que se partió
+function toList() {
+  if ($(seq.tab).hidden) $(TABS[seq.tab][0]).click();
+  const b = $(seq.from).querySelector(`button[data-id="${EX[cur].id}"]`) || $(seq.from);
+  b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  b.focus({ preventScroll: true });
+}
+window.NAV = { go, mark };
 
 function render() {
   const ex = EX[cur], s = poseAt(ex, time);
@@ -351,12 +407,14 @@ function setPlaying(p) {
   $('playIcon').innerHTML = p ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
 }
 $('play').addEventListener('click', () => setPlaying(!playing));
-$('prev').addEventListener('click', () => select(cur - 1));
-$('next').addEventListener('click', () => select(cur + 1));
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+$('seqNext').addEventListener('click', () => step(1));
+$('toList').addEventListener('click', toList);
 $('speed').addEventListener('click', () => { speed = speed === 1 ? 0.5 : 1; $('speed').textContent = speed === 1 ? '1×' : '0,5×'; });
 $('reset').addEventListener('click', () => { Object.assign(cam, cam.base); placeCamera(); render(); });
-$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; select(EX.findIndex(x => x.id === b.dataset.id)); if (innerWidth < 900) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
-addEventListener('keydown', e => { if (e.target.closest('button') && e.key === ' ') return; if (e.key === 'ArrowLeft') select(cur - 1); if (e.key === 'ArrowRight') select(cur + 1); });
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.id); });
+addEventListener('keydown', e => { if (e.target.closest('button') && e.key === ' ') return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 addEventListener('hashchange', () => { const i = EX.findIndex(x => x.id === location.hash.slice(1)); if (i >= 0 && i !== cur) select(i); });
 
 function start(d) {
@@ -407,8 +465,8 @@ function draw() {
   $('optWorse').innerHTML = btn('Igual o mejor', !worse, 'data-worse="0"') + btn('Peor', worse, 'data-worse="1"');
   const week = PLAN.weekOf(now), cur = st.log.find(e => e.week === week);
   $('optLog').innerHTML = Array.from({ length: 11 }, (_, v) => btn(String(v), !!cur && cur.v === v, `data-log="${v}"`, 'Molestia ' + v)).join('');
-  $('pauseEx').innerHTML = exList(['extension-pie']);
-  drawChart(); drawPause();
+  $('pauseEx').innerHTML = exList(['extension-pie', 'traslado-peso']);
+  drawChart(); drawPause(); NAV.mark();
 }
 function drawChart() {
   const l = st.log.slice(-12), W = 320, H = 120, x0 = 22, x1 = W - 8, y0 = 10, y1 = H - 22;
@@ -431,7 +489,12 @@ function drawPause() {
 $('plan').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   const now = new Date();
-  if (t.dataset.id) { location.hash = t.dataset.id; if (innerWidth < 900) document.querySelector('.stage').scrollIntoView({ block: 'start' }); return; }
+  if (t.dataset.id) {
+    // La secuencia pasa a ser la lista pulsada: la de hoy o la de la pausa
+    const box = t.closest('.list'), ids = [...new Set([...box.querySelectorAll('button[data-id]')].map(b => b.dataset.id))];
+    NAV.go(t.dataset.id, { ids, label: box.id === 'today' ? 'Hoy' : 'Pausa', from: box.id, tab: 'plan' });
+    return;
+  }
   if (t.dataset.back) st.back = t.dataset.back;
   else if (t.dataset.hip) st.hip = t.dataset.hip;
   else if (t.dataset.day) { const i = +t.dataset.day; st.days = st.days.includes(i) ? st.days.filter(x => x !== i) : [...st.days, i].sort(); }
@@ -441,17 +504,22 @@ $('plan').addEventListener('click', e => {
   else return;
   save(); draw();
 });
-function tab(plan) {
-  $('tabPlan').setAttribute('aria-selected', plan); $('tabList').setAttribute('aria-selected', !plan);
-  $('plan').hidden = !plan; $('list').hidden = plan;
-  if (plan) draw();
-  try { sessionStorage.setItem(KEY + '-tab', plan ? 'plan' : 'list'); } catch (e) {}
+// Emergencia: los ejercicios de esa categoría, con su propia secuencia
+const SOS = EX.filter(e => e.cat === 'Emergencia').map(e => e.id);
+$('sosList').innerHTML = exList(SOS);
+$('sosList').addEventListener('click', e => { const t = e.target.closest('button'); if (t) NAV.go(t.dataset.id, { ids: SOS, label: 'Emergencia', from: 'sosList', tab: 'sos' }); });
+// Pestañas: list, plan o sos
+function tab(name) {
+  for (const [id, btn] of [['list', 'tabList'], ['plan', 'tabPlan'], ['sos', 'tabSos']]) { $(btn).setAttribute('aria-selected', id === name); $(id).hidden = id !== name; }
+  if (name === 'plan') draw(); else NAV.mark();
+  try { sessionStorage.setItem(KEY + '-tab', name); } catch (e) {}
 }
-$('tabPlan').addEventListener('click', () => tab(true));
-$('tabList').addEventListener('click', () => tab(false));
+$('tabPlan').addEventListener('click', () => tab('plan'));
+$('tabList').addEventListener('click', () => tab('list'));
+$('tabSos').addEventListener('click', () => tab('sos'));
 setInterval(() => { if (!$('plan').hidden) drawPause(); }, 30000);
 let last = 'list'; try { last = sessionStorage.getItem(KEY + '-tab') || 'list'; } catch (e) {}
-tab(last === 'plan');
+tab(['list', 'plan', 'sos'].includes(last) ? last : 'list');
 }
 </script>
 </body>

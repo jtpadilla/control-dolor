@@ -10,7 +10,7 @@
 
 - **Objetivo:** descargar la articulación, fortalecer los glúteos que estabilizan la pelvis y cuidar la forma de caminar.
 - **Criterios que se respetan:** con la cadera, evitar la flexión profunda (más de 90–100°), la rodilla al pecho forzada y la flexión combinada con aducción y rotación interna. La extensión normal no se evita.
-- **Conflicto con la rutina T12:** `rodillas-pecho` y `nino-lateral` llevan la cadera a flexión profunda. Llevan un aviso (`warn`) en la ficha para saltárselos si hay molestias de cadera.
+- **Conflicto con la rutina T12:** `rodillas-pecho` y `nino-lateral` llevan la cadera a flexión profunda, igual que `rodilla-pecho` y `paloma` en el grupo de emergencia. Llevan un aviso (`warn`) en la ficha para saltárselos si hay molestias de cadera.
 - **Ejercicios ya cubiertos, no duplicados:** el estiramiento del cuadrado lumbar de pie es `lateral-pie`, y la plancha lateral con rodillas es `plancha-lateral`.
 - **Fuera de alcance:** ejercicios de gimnasio con máquinas y cargas.
 
@@ -24,9 +24,10 @@
 | Estabilidad | Core profundo que mantiene la columna quieta mientras se mueven brazos y piernas | El esfuerzo es *no moverse* | 3 días/semana |
 | Fuerza | Músculos posturales de espalda alta y entre escápulas; glúteo medio y mayor (cadera) | Repeticiones con esfuerzo que cansan | 3 días/semana |
 | Pausas en el trabajo | Romper la postura sentada | Gesto breve cada 30–45 min | Varias veces al día |
+| Emergencia | Glúteos del lado bloqueado, desde varios ángulos, para soltar el lumbar | Estiramientos suaves y mantenidos, asequibles con el cuerpo tenso | Solo cuando hace falta, no forma parte del plan |
 | Marcha | Forma de caminar: paso cómodo, pies en su raíl y pelvis nivelada | Práctica consciente al caminar, no un ejercicio de series | 2 prácticas de 3–5 min |
 
-El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y repetido, sin mantener) y es opcional: solo con síntomas ciáticos. El puente con miniband va en estabilidad, junto al puente sin goma.
+El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y repetido, sin mantener) y es opcional: solo con síntomas ciáticos. El puente de glúteo se hace siempre con miniband y va en estabilidad.
 
 **Cómo se complementan:** la movilidad y el estiramiento devuelven el movimiento perdido. La estabilidad y la fuerza lo mantienen y evitan que la postura vuelva a hundirse.
 
@@ -205,15 +206,6 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
   2. Baja a la vez un brazo por detrás de la cabeza y estira la pierna contraria.
   3. La zona lumbar sigue pegada al suelo. Vuelve y alterna.
 
-#### Puente de glúteo (`puente`)
-
-- **Dosis:** 3 series de 10
-- **Fases animadas:** Abajo → Arriba
-- **Pasos:**
-  1. Boca arriba con rodillas dobladas y pies a la anchura de las caderas.
-  2. Aprieta glúteos y sube la pelvis hasta alinear hombros, caderas y rodillas.
-  3. Sin arquear la zona lumbar. Baja vértebra a vértebra.
-
 #### Puente de glúteo con miniband (`puente-miniband`)
 
 - **Dosis:** 3 series de 10–12, con 3 s arriba
@@ -331,6 +323,18 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
   2. Manos en la nuca y codos abiertos.
   3. Lleva el pecho hacia arriba y un poco atrás, sin forzar la zona lumbar.
 
+#### Traslado de peso hacia la izquierda (`traslado-peso`)
+
+- **Dosis:** 8–10 repeticiones de 5 s, en cada pausa
+- **Fases animadas:** Peso repartido → Peso sobre el pie izquierdo
+- **Pasos:**
+  1. De pie, pies a la anchura de las caderas y el peso repartido entre los dos.
+  2. Desplaza la pelvis hacia la izquierda hasta notar el peso sobre el pie izquierdo. El pie derecho sigue apoyado, casi sin carga.
+  3. La pelvis sigue nivelada y el tronco vertical: no dejes caer la cadera derecha ni inclines el tronco. Aprieta suave el glúteo izquierdo.
+  4. Mantén 5 segundos respirando y vuelve al centro. No se repite hacia la derecha.
+
+Es el único ejercicio asimétrico a propósito: reeduca el reparto de la carga cuando la compensación carga el lado derecho (lumbares derechos acortados, tensión en T12 y su costilla). Por eso va solo hacia la izquierda. Con la compensación en el otro lado se haría al revés. La dosis es orientativa, no viene pautada de origen: si un profesional pauta otra, manda la suya. La vista por defecto es desde atrás, para que la izquierda del monigote coincida con la de quien mira.
+
 
 ### Marcha
 
@@ -343,3 +347,82 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
   2. Cada pie por su raíl: pies separados a la anchura de las caderas, sin cruzarlos ni caminar «en cuerda floja».
   3. La pelvis a la misma altura en cada apoyo, sin dejar caer el lado contrario ni inclinar el tronco.
   4. Pisa con suavidad. Si aparece dolor en la ingle, acorta un poco el paso y haz pausas breves.
+
+### Emergencia
+
+Grupo de contingencia. Es para los días en que, aun habiendo hecho la rutina, por la noche se bloquea el lado derecho: se cierra el lumbar derecho, la presión llega a T12 y no se puede descansar. Estirar los glúteos lo desbloquea.
+
+- **Lado:** se empieza por el derecho y se le dedica más tiempo.
+- **Orden:** de más suave a más exigente: tumbado (figura de 4 y rodilla al pecho), con pelota, sentado, de pie y, al final, la paloma. Se puede parar en cuanto afloje.
+- **Regla de cadera:** cuatro de los seis no llevan la cadera más allá de unos 90–105° de flexión ni combinan flexión con aducción y rotación interna: usan rotación externa (las dos figuras de 4), presión directa (pelota) y aducción con la cadera extendida (de pie). `rodilla-pecho` y `paloma` sí llevan la cadera a flexión profunda: se añadieron a petición expresa, como excepción a la regla, y llevan aviso (`warn`). Sigue fuera la rodilla al hombro contrario (flexión con aducción y rotación interna).
+- **Dosis:** orientativas, no vienen pautadas de origen.
+
+#### Figura de 4 boca arriba (`figura4-suelo`)
+
+- **Trabaja:** Piriforme y rotadores profundos de la cadera
+- **Dosis:** 2 veces de 45–60 s en el lado derecho y 1 en el izquierdo
+- **Fases animadas:** Tobillo sobre el muslo → La rodilla se aleja
+- **Pasos:**
+  1. Boca arriba, con las rodillas dobladas y los pies apoyados. Se puede hacer en la cama.
+  2. Cruza el tobillo derecho sobre el muslo izquierdo, justo por encima de la rodilla.
+  3. Deja que la rodilla derecha se abra y se aleje de ti hasta notar tirantez en el glúteo derecho. Si llegas, empuja suave el muslo con la mano.
+  4. El pie izquierdo sigue apoyado: no tires de las piernas hacia el pecho. Mantén soltando el aire despacio.
+
+#### Rodilla derecha al pecho (`rodilla-pecho`)
+
+- **Trabaja:** Glúteo mayor y zona lumbar baja
+- **Dosis:** 2 veces de 30–45 s en el lado derecho y 1 en el izquierdo
+- **Fases animadas:** Inicio → Rodilla al pecho
+- **Pasos:**
+  1. Boca arriba, con las rodillas dobladas y los pies apoyados. Se puede hacer en la cama.
+  2. Sube la rodilla derecha y abrázala con las dos manos, por detrás del muslo o sobre la espinilla.
+  3. Acércala al pecho hasta notar el glúteo y la zona lumbar derecha. El pie izquierdo sigue apoyado.
+  4. Mantén con los hombros y la cabeza relajados, soltando el aire despacio.
+- **Aviso:** Cadera: acercar la rodilla al pecho es flexión profunda de cadera. Si tienes molestias de cadera o notas pinzamiento en la ingle, sáltatelo.
+
+#### Pelota bajo el glúteo (`pelota-gluteo`)
+
+- **Trabaja:** Puntos de tensión del glúteo mayor y medio
+- **Dosis:** 1–2 minutos en el lado derecho
+- **Fases animadas:** Peso sobre la pelota → Rodilla hacia fuera
+- **Pasos:**
+  1. Boca arriba sobre una superficie firme, con las rodillas dobladas. Coloca una pelota de tenis bajo el glúteo derecho, en la parte carnosa, nunca sobre el hueso ni la columna.
+  2. Deja caer el peso sobre la pelota y busca el punto más tenso.
+  3. Quédate ahí y deja caer la rodilla derecha hacia fuera y vuelve, despacio, 5 o 6 veces.
+  4. Mueve la pelota un par de centímetros y repite. La molestia tiene que ser soportable; si notas calambre u hormigueo hacia la pierna, cambia de punto.
+- **Accesorio:** ball (pelota bajo el glúteo derecho)
+
+#### Figura de 4 sentado (`figura4-silla`)
+
+- **Trabaja:** Glúteo mayor
+- **Dosis:** 2 veces de 45 s en el lado derecho y 1 en el izquierdo
+- **Fases animadas:** Tobillo sobre el muslo → Inclinación corta
+- **Pasos:**
+  1. Sentado en el borde de una silla firme, con la espalda larga y el pie izquierdo bien apoyado.
+  2. Cruza el tobillo derecho sobre el muslo izquierdo y deja caer la rodilla derecha.
+  3. Inclina el tronco un poco hacia delante desde las caderas, con la espalda recta, hasta notar el glúteo derecho.
+  4. La inclinación es corta: no hace falta bajar el pecho hacia la pierna. Si pinza la ingle, incorpórate.
+- **Accesorio:** stool (taburete)
+
+#### Cadera derecha hacia fuera, de pie (`cadera-fuera-pie`)
+
+- **Trabaja:** Glúteo medio, tensor de la fascia lata y costado derecho
+- **Dosis:** 2 veces de 30 s, solo el lado derecho
+- **Fases animadas:** Pierna derecha cruzada por detrás → Cadera derecha hacia fuera
+- **Pasos:**
+  1. De pie, con una pared o una silla a tu izquierda para apoyar la mano.
+  2. Cruza la pierna derecha por detrás de la izquierda y apoya la punta del pie.
+  3. Empuja la cadera derecha hacia fuera, sube el brazo derecho e inclínate hacia la izquierda.
+  4. Notarás el estiramiento en el lateral de la cadera y en el costado derecho. No gires el tronco.
+
+#### Paloma (`paloma`)
+
+- **Trabaja:** Glúteo mayor, piriforme y rotadores profundos, con más intensidad
+- **Dosis:** 2 veces de 30–45 s, pierna derecha delante
+- **Fases animadas:** Tronco erguido → Tronco hacia delante
+- **Pasos:**
+  1. Desde cuatro patas, adelanta la rodilla derecha hacia la mano derecha y cruza la espinilla por delante, con el pie hacia la izquierda.
+  2. Desliza la pierna izquierda hacia atrás, estirada, y baja la pelvis. Si el glúteo derecho no llega al suelo, pon un cojín debajo.
+  3. Con las manos apoyadas y la pelvis de frente, alarga la espalda.
+  4. Si quieres más, inclina el tronco hacia delante sobre los antebrazos. La rodilla derecha no debe doler.
+- **Aviso:** Cadera: la paloma lleva la cadera a flexión profunda con rotación externa y carga la rodilla. Si tienes molestias de cadera o de rodilla, o notas pinzamiento en la ingle, sáltatela.

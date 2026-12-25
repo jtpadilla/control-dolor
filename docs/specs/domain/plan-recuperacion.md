@@ -5,7 +5,7 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 | Fase | Semanas | Diario | 3 días/semana | Criterio para avanzar |
 |---|---|---|---|---|
 | 1. Calmar y recuperar movimiento | 1–2 | Movilidad + estiramientos (~10 min), micropausas, caminar 20–30 min | — | Menos molestia, más soltura |
-| 2. Estabilizar | 3–4 | Movilidad | Estabilidad: bird-dog, dead bug, puente, plancha lateral con rodillas | Técnica controlada sin dolor |
+| 2. Estabilizar | 3–4 | Movilidad | Estabilidad: bird-dog, dead bug, puente con miniband, plancha lateral con rodillas | Técnica controlada sin dolor |
 | 3. Fortalecer | 5–8 | Movilidad | Estabilidad + fuerza: remo con banda, Y-T-W, superman, retracción escapular. Sesión de 20–25 min: 5 de movilidad, luego estabilidad, luego fuerza | Ejercicios fáciles → progresar |
 | Mantenimiento | 8+ | Movilidad + micropausas | Fuerza y estabilidad 2–3 veces/semana + actividad que guste (natación, gimnasio, caminar) | — |
 
@@ -13,7 +13,7 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 
 - **Movilidad:** gato-vaca, libro abierto, rotación torácica.
 - **Estiramientos:** psoas, postura del niño lateral.
-- **Pausas:** extensión de pie con manos en la nuca cada 30–45 min.
+- **Pausas:** extensión de pie con manos en la nuca cada 30–45 min y, en la misma pausa, traslado de peso hacia la izquierda. Las pausas valen para todas las fases.
 
 ## Ejercicios de cadera por fase
 

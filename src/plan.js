@@ -1,7 +1,7 @@
 // Plan de recuperación por fases: qué toca cada día. Reglas en docs/specs/domain/plan-recuperacion.md.
 (function (G) {
   const MOV = ['gato-vaca', 'libro-abierto', 'rotacion-toracica'];
-  const ESTAB = ['bird-dog', 'dead-bug', 'puente', 'plancha-lateral'];
+  const ESTAB = ['bird-dog', 'dead-bug', 'puente-miniband', 'plancha-lateral'];
   const FUERZA = ['remo-banda', 'ytw', 'superman', 'retraccion'];
 
   // Espalda (T12). daily: todos los días. days: solo los días de estabilidad y fuerza.
@@ -22,11 +22,10 @@
   const DEF = { back: '1', hip: '0', days: [0, 2, 4], log: [], worse: null, pause: null };
 
   const uniq = a => [...new Set(a)];
-  // Con la cadera activa se quita la flexión profunda de cadera y el puente sin goma (lo sustituye el de miniband).
+  // Con la cadera activa se quita la flexión profunda de cadera.
   function merge(a, b, hip) {
     let ids = uniq([...a, ...b]);
     if (hip) ids = ids.filter(id => id !== 'nino-lateral' && id !== 'rodillas-pecho');
-    if (ids.includes('puente-miniband')) ids = ids.filter(id => id !== 'puente');
     return ids;
   }
   // d: 0 = lunes … 6 = domingo

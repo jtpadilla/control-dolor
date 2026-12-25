@@ -1,5 +1,5 @@
 // Capturas del visor en móvil (390×560) para revisar las posturas.
-// Uso: CHROME=/ruta/a/chrome node tools/screenshots.js gato-vaca puente ...
+// Uso: CHROME=/ruta/a/chrome node tools/screenshots.js gato-vaca puente-miniband ...
 // Sin argumentos captura todos los ejercicios. Salida en tools/out/.
 const puppeteer = require('puppeteer-core');
 const fs = require('fs');

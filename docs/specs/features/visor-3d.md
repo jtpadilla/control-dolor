@@ -4,10 +4,15 @@
 
 ## Comportamiento
 
-- **Animación:** lista de 27 ejercicios agrupados por categoría (ver `domain/ejercicios.md`). Al elegir uno, el monigote lo hace en bucle.
+- **Animación:** lista de 33 ejercicios agrupados por categoría (ver `domain/ejercicios.md`). Al elegir uno, el monigote lo hace en bucle.
 - **Fase actual:** etiqueta arriba a la izquierda. Leyenda "Zona T12" arriba a la derecha, con el marcador amarillo en la base de `sp2`.
 - **Ficha:** categoría, nombre, dosis, pasos numerados y, si el ejercicio tiene `warn`, un aviso debajo de los pasos.
 - **Controles:** anterior, reproducir/pausar, siguiente, velocidad 1× / 0,5× y recentrar la vista. Las flechas ← → del teclado cambian de ejercicio.
+- **Secuencia:** anterior y siguiente recorren la secuencia activa, que es la lista desde la que se eligió el ejercicio: el catálogo entero («Todos»), la lista de hoy del plan («Hoy»), la de la pausa («Pausa») o la de emergencia («Emergencia»). Es circular. Si se llega a un ejercicio que no está en la secuencia (por el hash de la URL), vuelve a ser el catálogo. No se conserva al recargar.
+- **Barra de secuencia:** entre el visor y la ficha, para no tener que bajar a la lista.
+  - «Siguiente» con el nombre del ejercicio que viene.
+  - «Volver a la lista» (o «Volver al plan», o «Volver a emergencia») con la posición, por ejemplo «2 de 5 · Hoy». Abre la pestaña de origen si hace falta, lleva la página hasta el ejercicio actual dentro de su lista y le da el foco.
+- **Ejercicio actual:** se marca en negrita en todas las listas donde aparece, también en las del plan.
 - **Cámara orbital:**
   - Arrastre horizontal: girar. Arrastre vertical: inclinación (solo con ratón; en táctil, `touch-action: pan-y` deja hacer scroll).
   - Pellizco o rueda: zoom.
@@ -16,6 +21,7 @@
   - `band`: poste delante y banda hasta las manos, actualizada en cada fotograma.
   - `stool`: taburete bajo la pelvis.
   - `roller`: rodillo bajo `scap`.
+  - `ball`: pelota en el suelo bajo la cadera derecha.
   - `tether: { pt, dir, len, key }`: banda de tracción desde un punto del cuerpo hasta un poste fijo. `dir` es un vector o `'leg'` (dirección cadera derecha → punto); `key` es la fase con la que se coloca el poste.
   - `loop: [a, b]`: miniband dibujada como una línea entre dos puntos (las rodillas).
 - **Esterilla:** en los ejercicios de suelo. Los de pie la ocultan con `noMat: true`.

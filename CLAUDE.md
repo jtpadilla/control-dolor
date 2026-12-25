@@ -39,6 +39,6 @@ Al cambiar una postura, comprueba con `check-poses.js` que los puntos de apoyo q
 - Diseño sobrio: blanco y negro, suelo gris hormigón y Hanken Grotesk. El amarillo `#ffe600` se reserva para el marcador T12. Nada de píldoras, badges ni tarjetas decoradas.
 - Toda la interfaz en español.
 - No es consejo médico. Mantén la nota de señales de alarma en la UI.
-- Cadera: no añadas ejercicios con flexión profunda de cadera, ni con flexión combinada con aducción y rotación interna.
+- Cadera: no añadas ejercicios con flexión profunda de cadera, ni con flexión combinada con aducción y rotación interna. Excepción ya decidida: `rodilla-pecho` y `paloma` en el grupo de emergencia, con aviso (`warn`).
 - Mobile first: el visor ocupa unos 58vh en el móvil. A partir de 900 px pasa a dos columnas con el visor fijo.
 - Código plano, sin bundler, legible para editar.
