@@ -217,8 +217,9 @@ function themeColors() {
   scene.background = floorC; floorMat.color = floorC;
   matMat.color = floorC.clone().offsetHSL(0, 0, dark ? 0.05 : -0.06);
   shadowMat.opacity = dark ? 0.35 : 0.16;
-  mats.body.color = ink.clone(); mats.head.color = ink.clone();
-  mats.joint.color = ink.clone().lerp(floorC, 0.35);
+  // Un solo tono oscuro para el cuerpo (algo aclarado, para que se lea el volumen) y otro intermedio para nariz y rótulas
+  mats.body.color = ink.clone().lerp(floorC, dark ? 0.4 : 0.24); mats.head.color = mats.body.color.clone();
+  mats.joint.color = ink.clone().lerp(floorC, 0.55);
   mats.prop.color = new THREE.Color(dark ? 0x8a8a84 : 0x9a9a94);
   bandMat.color = new THREE.Color(dark ? 0xd0d0ca : 0x3a3a37);
 }
@@ -287,7 +288,7 @@ function buildProps(ex) {
   // Miniband: goma entre dos puntos del cuerpo
   if (ex.loop) addLine({ a: ex.loop[0], b: ex.loop[1] });
   if (ex.prop === 'roller') {
-    const s = wp('scap'), r = Math.max(0.045, (s.y - 0.04) / 2);
+    const s = wp('scap'), r = Math.max(0.045, (s.y - 0.1) / 2); // 0.1: grosor del tórax
     const m = addProp(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.55, 24), mats.prop));
     m.rotation.z = Math.PI / 2; m.position.set(s.x, r, s.z);
   }
@@ -377,7 +378,8 @@ function toList() {
   b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   b.focus({ preventScroll: true });
 }
-window.NAV = { go, mark };
+// seek: para las capturas de tools/screenshots.js, detiene la animación en el segundo t
+window.NAV = { go, mark, seek(t) { setPlaying(false); time = t; render(); } };
 
 function render() {
   const ex = EX[cur], s = poseAt(ex, time);

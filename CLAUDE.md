@@ -16,6 +16,7 @@ src/index.html        UI, escena Three.js, cámara orbital, línea de tiempo y p
 src/rig.js            Monigote (FK), posturas base y catálogo de ejercicios (EX)
 src/plan.js           Plan por fases: qué toca cada día, avisos y micropausas (sin DOM)
 tools/check-poses.js  Alturas y posiciones de las articulaciones en cada fase (Node)
+tools/check-collisions.js  Partes del cuerpo que se cruzan en cada fase (Node)
 tools/screenshots.js  Capturas en móvil con Chrome headless (puppeteer-core)
 docs/specs/...        Specs
 ```
@@ -29,10 +30,11 @@ Es estático y no tiene build. Sirve `src/` con cualquier servidor (`npx serve s
 ```
 npm i three@0.128.0 puppeteer-core
 node tools/check-poses.js          # apoyos: manos/rodillas/pies a ~0.04 m del suelo
-node tools/screenshots.js psoas    # revisión visual en tools/out/
+node tools/check-collisions.js     # cruces de más de 3 cm entre partes del cuerpo (no debe listar nada)
+node tools/screenshots.js psoas    # una captura por fase en tools/out/
 ```
 
-Al cambiar una postura, comprueba con `check-poses.js` que los puntos de apoyo quedan en el suelo (alrededor de 0.04–0.05 m, que es el radio del punto) y que nada atraviesa el suelo (valores negativos). Luego revísala con capturas.
+Al cambiar una postura, comprueba con `check-poses.js` que los puntos de apoyo quedan en el suelo (alrededor de 0.04–0.05 m, que es el radio del punto) y que nada atraviesa el suelo (valores negativos). El cuerpo tiene volumen: comprueba también con `check-collisions.js` que no se cruzan brazos, piernas y tronco. Luego revísala con capturas.
 
 ## Reglas
 
