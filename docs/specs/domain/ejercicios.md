@@ -19,15 +19,17 @@
 | Categoría | Qué trabaja | Cómo se reconoce | Frecuencia |
 |---|---|---|---|
 | Movilidad | Recorrido de las articulaciones (vértebras dorsales) | Movimiento fluido y repetido, sin mantener | Diaria, también con molestia |
-| Estiramiento | Longitud de músculos acortados (psoas, cuadrado lumbar, dorsal) | Posición mantenida ~30 s con tirantez suave | Diaria |
+| Estiramiento | Longitud de músculos acortados (psoas, cuadrado lumbar, dorsal) | Posición mantenida 30 s, dos veces, con tirantez suave | Diaria |
 | Descarga de cadera | Tracción suave de la articulación con banda, en flexión limitada | Posición quieta 45–60 s; la goma hace el trabajo y los músculos descansan | Diaria en la fase 1 de cadera |
 | Estabilidad | Core profundo que mantiene la columna quieta mientras se mueven brazos y piernas | El esfuerzo es *no moverse* | 3 días/semana |
 | Fuerza | Músculos posturales de espalda alta y entre escápulas; glúteo medio y mayor (cadera) | Repeticiones con esfuerzo que cansan | 3 días/semana |
-| Pausas en el trabajo | Romper la postura sentada | Gesto breve cada 30–45 min | Varias veces al día |
+| Pausas en el trabajo | Romper la postura sentada | Gesto breve cada 30–45 min. La retracción escapular, 2–3 veces al día | Varias veces al día |
 | Emergencia | Glúteos del lado bloqueado, desde varios ángulos, para soltar el lumbar | Estiramientos suaves y mantenidos, asequibles con el cuerpo tenso | Solo cuando hace falta, no forma parte del plan |
 | Marcha | Forma de caminar: paso cómodo, pies en su raíl y pelvis nivelada | Práctica consciente al caminar, no un ejercicio de series | 2 prácticas de 3–5 min |
 
-El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y repetido, sin mantener) y es opcional: solo con síntomas ciáticos. El puente de glúteo se hace siempre con miniband y va en estabilidad.
+El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y repetido, sin mantener) y es opcional: solo con síntomas ciáticos. El puente de glúteo se hace siempre con miniband y va en estabilidad. La retracción escapular va en pausas: su dosis es «varias veces al día», no una sesión de fuerza.
+
+**Fuera del plan:** la inclinación pélvica y las rodillas al pecho están en el catálogo como opcionales; ninguna fase las propone.
 
 **Cómo se complementan:** la movilidad y el estiramiento devuelven el movimiento perdido. La estabilidad y la fuerza lo mantienen y evitan que la postura vuelva a hundirse.
 
@@ -36,6 +38,11 @@ El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y r
 - **Durante el ejercicio:** el dolor no debe pasar de 3/10. La tirantez es aceptable.
 - **Al día siguiente:** igual o mejor. Si estás peor, vuelve a la fase anterior unos días.
 - **Constancia:** mejor 10–15 min diarios que una sesión larga de vez en cuando.
+- **Estiramientos:** unos 60 s acumulados por músculo (2 veces de 30 s). Los de emergencia, 2 veces de 45 s en el lado bloqueado; 30 s en los más exigentes (de pie y paloma).
+- **Series:** entre serie y serie, 30–60 s de descanso.
+- **Volumen por músculo:** no más de dos o tres ejercicios para el mismo músculo en una sesión. Por eso la abducción de lado y la almeja (glúteo medio) no se hacen el mismo día.
+- **Caminar:** 20–30 min a diario en todas las fases.
+- **Origen de las dosis:** el catálogo junta fuentes distintas. Se revisó en conjunto para que las sesiones cupieran en un tiempo razonable; donde un profesional paute otra cosa, manda lo suyo.
 - **Rodillo o toalla:** a la altura de las escápulas, **nunca directamente bajo T12**.
 
 ## Señales de alarma (consultar antes de seguir)
@@ -44,7 +51,7 @@ El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y r
 - Hormigueo, adormecimiento o pérdida de fuerza en las piernas.
 - Cambios al orinar o al ir de vientre.
 - Fiebre, pérdida de peso sin explicación o dolor nocturno que no deja dormir.
-- Sin mejoría en 2–4 semanas.
+- Sin mejoría en 3–4 semanas.
 - Cadera: dolor o pinzamiento en la ingle que no cede al reducir el recorrido, o dolor que baja por la pierna. Parar el ejercicio.
 
 ## Ergonomía y hábitos
@@ -122,7 +129,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Postura del niño lateral (`nino-lateral`)
 
-- **Dosis:** 30 s por lado
+- **Dosis:** 2 veces de 30 s por lado
 - **Fases animadas:** Centro → Manos a la izquierda → Centro → Manos a la derecha
 - **Pasos:**
   1. De rodillas, siéntate sobre los talones y estira los brazos al frente en el suelo.
@@ -132,7 +139,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Inclinación lateral de pie (`lateral-pie`)
 
-- **Dosis:** 30 s por lado
+- **Dosis:** 2 veces de 30 s por lado
 - **Fases animadas:** De pie → Hacia la derecha → De pie → Hacia la izquierda
 - **Pasos:**
   1. De pie, pies a la anchura de las caderas.
@@ -141,7 +148,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Estiramiento de psoas (`psoas`)
 
-- **Dosis:** 30 s por lado
+- **Dosis:** 2 veces de 30 s por lado
 - **Fases animadas:** Posición → Peso adelante
 - **Pasos:**
   1. Rodilla derecha en el suelo y pie izquierdo delante.
@@ -150,7 +157,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Rodillas al pecho (`rodillas-pecho`)
 
-- **Dosis:** 30 s
+- **Dosis:** 2 veces de 30 s
 - **Fases animadas:** Inicio → Rodillas al pecho
 - **Pasos:**
   1. Boca arriba con las rodillas dobladas.
@@ -163,7 +170,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Tracción lateral de cadera con banda (`traccion-lateral`)
 
-- **Dosis:** 3 series de 45–60 s por pierna
+- **Dosis:** 2 series de 45–60 s por pierna
 - **Fases animadas:** Tracción mantenida: suelta el aire → Tracción mantenida: coge aire
 - **Pasos:**
   1. Ancla una banda de tracción fuerte a un punto fijo bajo, a la altura de la cadera.
@@ -175,7 +182,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Tracción axial boca arriba (`traccion-axial`)
 
-- **Dosis:** 3 series de 60 s por pierna
+- **Dosis:** 2 series de 60 s por pierna
 - **Fases animadas:** Pierna suelta → Tracción en el eje de la pierna
 - **Pasos:**
   1. Ancla una banda larga a un punto firme frente a los pies y túmbate boca arriba.
@@ -226,6 +233,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
   1. De lado, apoyado en el antebrazo con el codo bajo el hombro y las rodillas dobladas.
   2. Sube la cadera hasta que rodillas, cadera y hombros queden en línea.
   3. Mantén sin dejar caer la cadera. Cambia de lado.
+- **Aviso:** Si el lumbar de un lado está cargado o acortado, haz la plancha solo apoyado sobre el lado contrario hasta consultarlo con el fisio.
 
 
 ### Fuerza
@@ -257,16 +265,6 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
   1. Boca abajo con los brazos estirados por delante.
   2. Despega un poco brazos, pecho y piernas a la vez.
   3. Poca altura: busca alargar el cuerpo, no arquearlo. Baja despacio.
-
-#### Retracción escapular sentado (`retraccion`)
-
-- **Dosis:** 15 repeticiones, varias veces al día
-- **Fases animadas:** Relajado → Escápulas juntas
-- **Pasos:**
-  1. Sentado con la espalda alta y los codos doblados a 90°.
-  2. Lleva los codos atrás juntando las escápulas, sin subir los hombros.
-  3. Mantén 2 segundos y suelta.
-- **Accesorio:** stool
 
 #### Abducción de cadera tumbado de lado (`abduccion-lateral`)
 
@@ -325,7 +323,7 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
 
 #### Traslado de peso hacia la izquierda (`traslado-peso`)
 
-- **Dosis:** 8–10 repeticiones de 5 s, en cada pausa
+- **Dosis:** 5 repeticiones de 5 s, en cada pausa
 - **Fases animadas:** Peso repartido → Peso sobre el pie izquierdo
 - **Pasos:**
   1. De pie, pies a la anchura de las caderas y el peso repartido entre los dos.
@@ -334,6 +332,16 @@ Fuente de verdad del código: `EX` en `src/rig.js`. Este listado se genera a par
   4. Mantén 5 segundos respirando y vuelve al centro. No se repite hacia la derecha.
 
 Es el único ejercicio asimétrico a propósito: reeduca el reparto de la carga cuando la compensación carga el lado derecho (lumbares derechos acortados, tensión en T12 y su costilla). Por eso va solo hacia la izquierda. Con la compensación en el otro lado se haría al revés. La dosis es orientativa, no viene pautada de origen: si un profesional pauta otra, manda la suya. La vista por defecto es desde atrás, para que la izquierda del monigote coincida con la de quien mira.
+
+#### Retracción escapular sentado (`retraccion`)
+
+- **Dosis:** 15 repeticiones, 2–3 veces al día
+- **Fases animadas:** Relajado → Escápulas juntas
+- **Pasos:**
+  1. Sentado con la espalda alta y los codos doblados a 90°.
+  2. Lleva los codos atrás juntando las escápulas, sin subir los hombros.
+  3. Mantén 2 segundos y suelta.
+- **Accesorio:** stool
 
 
 ### Marcha
@@ -360,7 +368,7 @@ Grupo de contingencia. Es para los días en que, aun habiendo hecho la rutina, p
 #### Figura de 4 boca arriba (`figura4-suelo`)
 
 - **Trabaja:** Piriforme y rotadores profundos de la cadera
-- **Dosis:** 2 veces de 45–60 s en el lado derecho y 1 en el izquierdo
+- **Dosis:** 2 veces de 45 s en el lado derecho y 1 en el izquierdo
 - **Fases animadas:** Tobillo sobre el muslo → La rodilla se aleja
 - **Pasos:**
   1. Boca arriba, con las rodillas dobladas y los pies apoyados. Se puede hacer en la cama.
@@ -371,7 +379,7 @@ Grupo de contingencia. Es para los días en que, aun habiendo hecho la rutina, p
 #### Rodilla derecha al pecho (`rodilla-pecho`)
 
 - **Trabaja:** Glúteo mayor y zona lumbar baja
-- **Dosis:** 2 veces de 30–45 s en el lado derecho y 1 en el izquierdo
+- **Dosis:** 2 veces de 45 s en el lado derecho y 1 en el izquierdo
 - **Fases animadas:** Inicio → Rodilla al pecho
 - **Pasos:**
   1. Boca arriba, con las rodillas dobladas y los pies apoyados. Se puede hacer en la cama.
@@ -418,7 +426,7 @@ Grupo de contingencia. Es para los días en que, aun habiendo hecho la rutina, p
 #### Paloma (`paloma`)
 
 - **Trabaja:** Glúteo mayor, piriforme y rotadores profundos, con más intensidad
-- **Dosis:** 2 veces de 30–45 s, pierna derecha delante
+- **Dosis:** 2 veces de 30 s, pierna derecha delante
 - **Fases animadas:** Tronco erguido → Tronco hacia delante
 - **Pasos:**
   1. Desde cuatro patas, adelanta la rodilla derecha hacia la mano derecha y cruza la espinilla por delante, con el pie hacia la izquierda.

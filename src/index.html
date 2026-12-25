@@ -153,7 +153,7 @@ header p{margin:0;color:var(--soft);font-size:14px}
   <div class="list" id="sosList"></div>
   <p class="advice">Si el dolor es distinto del habitual o no cede, o si notas hormigueo, pérdida de fuerza o dificultad para respirar, deja los ejercicios y pide atención médica.</p>
 </section>
-<p class="note">Muévete sin dolor: notar tirantez es normal, pero para si pasa de una molestia leve o si notas dolor o pinzamiento en la ingle. Consulta con un médico o fisio si notas hormigueo, adormecimiento o pérdida de fuerza en las piernas, o si no mejoras en 2–4 semanas.</p>
+<p class="note">Muévete sin dolor: notar tirantez es normal, pero para si pasa de una molestia leve o si notas dolor o pinzamiento en la ingle. Consulta con un médico o fisio si notas hormigueo, adormecimiento o pérdida de fuerza en las piernas, o si no mejoras en 3–4 semanas.</p>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -448,7 +448,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (
 const btn = (label, on, data, aria) => `<button aria-pressed="${on}" ${data}${aria ? ` aria-label="${esc(aria)}"` : ''}>${esc(label)}</button>`;
 const exList = ids => ids.filter(id => byId[id]).map(id => `<button data-id="${id}">${esc(byId[id].name)}<span>${esc(byId[id].dose)}</span></button>`).join('');
 function draw() {
-  const now = new Date(), d = PLAN.dow(now), p = PLAN.dayPlan(st, d), b = PLAN.BACK[st.back], h = PLAN.HIP[st.hip];
+  const now = new Date(), d = PLAN.dow(now), wk = PLAN.weekIndex(now), p = PLAN.dayPlan(st, d, wk), b = PLAN.BACK[st.back], h = PLAN.HIP[st.hip];
   $('optBack').innerHTML = '<span>Espalda</span>' + [['1', '1'], ['2', '2'], ['3', '3'], ['m', 'Mantenimiento']].map(([v, l]) => btn(l, st.back === v, `data-back="${v}"`, l === v ? 'Espalda, fase ' + v : 'Espalda, mantenimiento')).join('');
   $('optHip').innerHTML = '<span>Cadera</span>' + [['0', 'No'], ['1', '1'], ['2', '2'], ['3', '3']].map(([v, l]) => btn(l, st.hip === v, `data-hip="${v}"`, v === '0' ? 'Sin rutina de cadera' : 'Cadera, fase ' + v)).join('');
   $('phaseInfo').innerHTML = `Espalda: <b>${esc(b.name)}</b> (${esc(b.weeks)}).` + (b.next ? ` Criterio para avanzar: ${esc(b.next.charAt(0).toLowerCase() + b.next.slice(1))}` : '') + (h ? `<br>Cadera: <b>${esc(h.name)}</b>.` : '');
@@ -456,18 +456,20 @@ function draw() {
   $('advice').innerHTML = PLAN.advice(st, now).map(t => `<p class="advice">${esc(t)}</p>`).join('');
   $('todayTitle').textContent = 'Hoy, ' + PLAN.DAYS[d].toLowerCase();
   $('today').innerHTML = '<h3>Todos los días</h3>' + exList(p.daily) +
-    (p.strengthDay ? '<h3>Hoy toca estabilidad y fuerza</h3>' + exList(p.days) : '');
+    (p.strengthDay ? `<h3>${p.turn === 'back' ? 'Hoy toca espalda: estabilidad y fuerza' : p.turn === 'hip' ? 'Hoy toca fuerza de cadera' : 'Hoy toca estabilidad y fuerza'}</h3>` + exList(p.days) : '');
   const extra = [];
   if (p.walk) extra.push('Camina 20–30 minutos.');
+  if (p.strengthDay) extra.push('Entre series, descansa 30–60 s.');
+  if (p.turn === 'back' || p.turn === 'hip') extra.push('Con espalda y cadera a la vez, los días de fuerza se alternan; con 4 días a la semana salen 2 de cada.');
   if (p.hasDays && !p.strengthDay) extra.push('Hoy no toca estabilidad ni fuerza.');
   if (h && st.back === '1') extra.push('Con la rutina de cadera se omite la postura del niño lateral.');
   $('todayExtra').textContent = extra.join(' ');
-  $('week').innerHTML = PLAN.DAYS.map((n, i) => `<tr${i === d ? ' aria-current="date"' : ''}><th scope="row">${n}</th><td>${esc(PLAN.daySummary(st, i).join(' · '))}</td></tr>`).join('');
+  $('week').innerHTML = PLAN.DAYS.map((n, i) => `<tr${i === d ? ' aria-current="date"' : ''}><th scope="row">${n}</th><td>${esc(PLAN.daySummary(st, i, wk).join(' · '))}</td></tr>`).join('');
   const worse = st.worse === PLAN.iso(now);
   $('optWorse').innerHTML = btn('Igual o mejor', !worse, 'data-worse="0"') + btn('Peor', worse, 'data-worse="1"');
   const week = PLAN.weekOf(now), cur = st.log.find(e => e.week === week);
   $('optLog').innerHTML = Array.from({ length: 11 }, (_, v) => btn(String(v), !!cur && cur.v === v, `data-log="${v}"`, 'Molestia ' + v)).join('');
-  $('pauseEx').innerHTML = exList(['extension-pie', 'traslado-peso']);
+  $('pauseEx').innerHTML = exList(['extension-pie', 'traslado-peso', 'retraccion']);
   drawChart(); drawPause(); NAV.mark();
 }
 function drawChart() {

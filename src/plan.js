@@ -2,14 +2,14 @@
 (function (G) {
   const MOV = ['gato-vaca', 'libro-abierto', 'rotacion-toracica'];
   const ESTAB = ['bird-dog', 'dead-bug', 'puente-miniband', 'plancha-lateral'];
-  const FUERZA = ['remo-banda', 'ytw', 'superman', 'retraccion'];
+  const FUERZA = ['remo-banda', 'ytw', 'superman'];
 
   // Espalda (T12). daily: todos los días. days: solo los días de estabilidad y fuerza.
   const BACK = {
-    1: { name: 'Calmar y recuperar movimiento', weeks: 'semanas 1–2', daily: [...MOV, 'psoas', 'nino-lateral'], days: [], walk: true, next: 'Menos molestia y más soltura.' },
-    2: { name: 'Estabilizar', weeks: 'semanas 3–4', daily: MOV, days: ESTAB, next: 'Técnica controlada y sin dolor.' },
-    3: { name: 'Fortalecer', weeks: 'semanas 5–8', daily: MOV, days: [...ESTAB, ...FUERZA], next: 'Los ejercicios resultan fáciles. Entonces progresa con más repeticiones, una banda más dura o más segundos de plancha.' },
-    m: { name: 'Mantenimiento', weeks: 'a partir de la semana 8', daily: MOV, days: [...ESTAB, ...FUERZA], next: null }
+    1: { name: 'Calmar y recuperar movimiento', weeks: 'semanas 1–2', daily: [...MOV, 'extension-toalla', 'psoas', 'nino-lateral'], days: [], walk: true, next: 'Menos molestia y más soltura.' },
+    2: { name: 'Estabilizar', weeks: 'semanas 3–4', daily: MOV, days: ESTAB, walk: true, next: 'Técnica controlada y sin dolor.' },
+    3: { name: 'Fortalecer', weeks: 'semanas 5–8', daily: MOV, days: [...ESTAB, ...FUERZA], walk: true, next: 'Los ejercicios resultan fáciles. Entonces progresa con más repeticiones, una banda más dura o más segundos de plancha.' },
+    m: { name: 'Mantenimiento', weeks: 'a partir de la semana 8', daily: MOV, days: [...ESTAB, ...FUERZA], walk: true, next: null }
   };
   // Cadera. 0 = sin rutina de cadera.
   const HIP = {
@@ -28,21 +28,36 @@
     if (hip) ids = ids.filter(id => id !== 'nino-lateral' && id !== 'rodillas-pecho');
     return ids;
   }
-  // d: 0 = lunes … 6 = domingo
-  function dayPlan(st, d) {
-    const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, on = st.days.includes(d);
-    const days = merge(b.days, h ? h.days : [], h);
-    return { daily: merge(b.daily, h ? h.daily : [], h), days: on ? days : [], strengthDay: on && days.length > 0, walk: !!b.walk, hasDays: days.length > 0 };
+  // d: 0 = lunes … 6 = domingo. wk: número de semana (weekIndex), para que la alternancia siga de una semana a otra.
+  function dayPlan(st, d, wk = 0) {
+    const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, hipDays = h ? h.days : [];
+    const days = st.days.slice().sort((x, y) => x - y), idx = days.indexOf(d), on = idx >= 0;
+    // Con espalda y cadera a la vez se alternan los días de fuerza: uno de espalda, el siguiente de cadera
+    const both = b.days.length > 0 && hipDays.length > 0, n = wk * days.length + idx;
+    const turn = !on ? null : !both ? 'all' : n % 2 === 0 ? 'back' : 'hip';
+    let list = on ? merge(turn === 'hip' ? [] : b.days, turn === 'back' ? [] : hipDays, h) : [];
+    // Abducción de lado y almeja trabajan lo mismo (glúteo medio): una en cada día de cadera
+    if (list.includes('abduccion-lateral') && list.includes('almeja')) {
+      const t = both ? (n - 1) / 2 : n;
+      list = list.filter(id => id !== (t % 2 === 0 ? 'almeja' : 'abduccion-lateral'));
+    }
+    return { daily: merge(b.daily, h ? h.daily : [], h), days: list, strengthDay: list.length > 0, turn, walk: !!b.walk, hasDays: b.days.length + hipDays.length > 0 };
   }
   // Resumen de un día para la rejilla semanal
-  function daySummary(st, d) {
-    const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, p = dayPlan(st, d), out = [];
+  function daySummary(st, d, wk = 0) {
+    const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, p = dayPlan(st, d, wk), out = [];
     out.push(st.back === '1' ? 'Movilidad y estiramientos' : 'Movilidad');
     if (h) out.push(st.hip === '3' ? 'Marcha' : 'Descarga de cadera');
-    const hipDays = h && h.days.length > 0;
-    if (p.strengthDay) out.push(!b.days.length ? 'Fuerza de cadera' : (st.back === '2' && !hipDays ? 'Estabilidad' : 'Estabilidad y fuerza'));
+    const estab = st.back === '2' ? 'Estabilidad' : 'Estabilidad y fuerza';
+    if (p.strengthDay) out.push(p.turn === 'back' ? estab + ' de espalda' : p.turn === 'hip' || !b.days.length ? 'Fuerza de cadera' : estab);
     if (p.walk) out.push('Caminar 20–30 min');
     return out;
+  }
+  // Número de semana correlativo (cambia cada lunes, hora local)
+  function weekIndex(date) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 6048e5);
   }
   // Lunes de la semana de una fecha, como AAAA-MM-DD (hora local)
   function weekOf(date) {
@@ -77,6 +92,6 @@
     return { min, due: min >= 30, late: min >= 45 };
   }
 
-  const api = { BACK, HIP, DAYS, DEF, dayPlan, daySummary, weekOf, iso, dow, setLog, advice, pauseState };
+  const api = { BACK, HIP, DAYS, DEF, dayPlan, daySummary, weekIndex, weekOf, iso, dow, setLog, advice, pauseState };
   if (typeof module !== 'undefined') module.exports = api; else G.PLAN = api;
 })(this);
