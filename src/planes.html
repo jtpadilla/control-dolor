@@ -22,7 +22,7 @@ a{color:inherit}
 .lead{font-size:20px;line-height:1.35;margin:14px 0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* Cuadros: lleno = todos los días, rayado = días de estabilidad y fuerza */
+/* Cuadros: lleno = todos los días, rayado = días de bloque */
 .sq{display:inline-block;width:18px;height:18px;border:1.5px solid var(--ink);vertical-align:-3px}
 .sq.d{background:var(--ink)}
 .sq.w{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px)}
@@ -78,11 +78,11 @@ thead th{border-top:0;font-size:14px;color:var(--soft);vertical-align:bottom}
 <p>Es un único plan para la espalda y la cadera, con una sola fase. Se avanza según cómo te encuentres y no por fecha.</p>
 
 <h2>La regla de la semana</h2>
-<p>Solo hay dos clases de día: el que tiene solo lo diario (10–15 min) y el que añade un bloque de estabilidad y fuerza (unos 30 min en total).</p>
+<p>Solo hay dos clases de día: el que tiene solo lo diario (10–15 min) y el día de bloque, que añade a lo diario una tanda de ejercicios de estabilidad y fuerza (unos 30 min en total).</p>
 <table class="wk" id="rule"></table>
 <div class="legend">
   <span><i class="sq d"></i>Todos los días</span>
-  <span><i class="sq w"></i>Días de estabilidad y fuerza</span>
+  <span><i class="sq w"></i>Días de bloque</span>
 </div>
 <p><b>Lo diario</b> no fatiga, así que no necesita descanso, y su efecto se pierde si se deja de hacer.</p>
 <p><b>La estabilidad y la fuerza</b> cansan el músculo, que necesita al menos un día de recuperación entre sesiones. Por eso van en días alternos.</p>
@@ -95,16 +95,16 @@ thead th{border-top:0;font-size:14px;color:var(--soft);vertical-align:bottom}
 <table class="matrix" id="matrix"></table>
 <div class="legend">
   <span><i class="sq d"></i>Todos los días</span>
-  <span><i class="sq w"></i>Días de fuerza</span>
+  <span><i class="sq w"></i>Días de bloque</span>
   <span><i class="sq o"></i>No se hace</span>
 </div>
-<p class="soft">Debajo de cada ejercicio va su zona. En los días de fuerza, los de espalda van en el bloque de espalda y los de cadera en el de cadera. El puente, y desde la fase 3 la plancha lateral, están en los dos bloques. La abducción de lado y la almeja trabajan el mismo músculo (glúteo medio), así que se turnan: una en cada día de cadera. El deslizamiento del ciático es opcional, solo con síntomas ciáticos.</p>
+<p class="soft">Debajo de cada ejercicio va su zona. En los días de bloque, los de espalda van en el bloque de espalda y los de cadera en el de cadera. El puente, y desde la fase 3 la plancha lateral, están en los dos bloques. La abducción de lado y la almeja trabajan el mismo músculo (glúteo medio), así que se turnan: una en cada día de cadera. El deslizamiento del ciático es opcional, solo con síntomas ciáticos.</p>
 <h3>Cuándo se pasa de fase</h3>
 <p>La fase es una sola: se avanza cuando lo cumplen la espalda y la cadera, así que la zona que va peor marca el ritmo.</p>
 <table id="next"></table>
 
-<h2>Los días de fuerza</h2>
-<p>Los días de fuerza alternan dos bloques: un día el de espalda (E) y el siguiente el de cadera (C). Así la sesión no pasa de unos 30 min. La alternancia sigue de una semana a otra.</p>
+<h2>Los días de bloque</h2>
+<p>Los días de bloque alternan dos bloques: un día el de espalda (E) y el siguiente el de cadera (C). Así la sesión no pasa de unos 30 min. La alternancia sigue de una semana a otra.</p>
 <h3>Tu semana, con los ajustes de la pestaña Plan</h3>
 <p class="soft" id="mineInfo"></p>
 <table class="wk" id="mine"></table>
@@ -114,7 +114,7 @@ thead th{border-top:0;font-size:14px;color:var(--soft);vertical-align:bottom}
 </div>
 <div class="legend">
   <span><i class="sq d"></i>Lo diario</span>
-  <span><i class="sq w"></i>Bloque de fuerza: E espalda, C cadera</span>
+  <span><i class="sq w"></i>Bloque: E espalda, C cadera</span>
 </div>
 
 <h2>Avanzar, seguir o retroceder</h2>
@@ -140,8 +140,8 @@ thead th{border-top:0;font-size:14px;color:var(--soft);vertical-align:bottom}
 <p><a href="index.html">← Volver a la rutina</a></p>
 </main>
 
-<script src="rig.js?v=5"></script>
-<script src="plan.js?v=5"></script>
+<script src="rig.js?v=6"></script>
+<script src="plan.js?v=6"></script>
 <script>
 // Todo se dibuja a partir de plan.js y rig.js: si cambia el plan, cambia esta página.
 const EX = T12.EX, byId = Object.fromEntries(EX.map(e => [e.id, e])), $ = id => document.getElementById(id);
@@ -158,25 +158,25 @@ function matrix() {
   let cat = null, h = '<thead><tr><th scope="col">Fase</th>' + COLS.map(([, l]) => `<th scope="col">${l}</th>`).join('') + '</tr></thead><tbody>';
   for (const id of ids) {
     if (byId[id].cat !== cat) { cat = byId[id].cat; h += `<tr class="grp"><th colspan="${COLS.length + 1}" scope="colgroup">${esc(cat)}</th></tr>`; }
-    h += `<tr><th scope="row">${link(id)}<small>${PLAN.zone(id)}</small></th>` + COLS.map(([k]) => '<td>' + (PH[k].daily.includes(id) ? sq('d', 'Todos los días') : inDays(k, id) ? sq('w', 'Días de fuerza') : sq('o', 'No se hace')) + '</td>').join('') + '</tr>';
+    h += `<tr><th scope="row">${link(id)}<small>${PLAN.zone(id)}</small></th>` + COLS.map(([k]) => '<td>' + (PH[k].daily.includes(id) ? sq('d', 'Todos los días') : inDays(k, id) ? sq('w', 'Días de bloque') : sq('o', 'No se hace')) + '</td>').join('') + '</tr>';
   }
   return h + '</tbody>';
 }
 $('matrix').innerHTML = matrix();
 
 // Secuencia de fases
-const GOAL = { 1: 'Movilidad, estiramientos y descarga de cadera a diario', 2: 'Se añaden los días de fuerza: estabilidad y glúteos', 3: 'Los bloques crecen y la marcha pasa a ser diaria', m: 'Lo mismo, 2–3 días, y una actividad que guste' };
+const GOAL = { 1: 'Movilidad, estiramientos y descarga de cadera a diario', 2: 'Se añaden los días de bloque: estabilidad de tronco y glúteos', 3: 'Los bloques crecen y la marcha pasa a ser diaria', m: 'Lo mismo, 2–3 días, y una actividad que guste' };
 $('steps').innerHTML = COLS.map(([k]) => `<li><b>${esc(PH[k].name)}</b><span>${esc(GOAL[k])}. ${esc(PH[k].weeks.charAt(0).toUpperCase() + PH[k].weeks.slice(1))}, orientativo</span></li>`).join('');
 $('next').innerHTML = COLS.filter(([k]) => PH[k].next).map(([k]) => `<tr><th scope="row" style="width:50%;font-weight:700">De la fase ${k}: ${esc(PH[k].name.toLowerCase())}</th><td>${esc(PH[k].next)}</td></tr>`).join('');
 
-// Fila de siete casillas. f(d) devuelve '' (vacía), 'on' (llena) o una letra (bloque de fuerza)
+// Fila de siete casillas. f(d) devuelve '' (vacía), 'on' (llena) o una letra (bloque)
 const cells = f => D1.map((_, d) => { const v = f(d); return '<td><b' + (v === 'on' ? ' class="on"' : v ? ' class="w"' : '') + '>' + (v && v !== 'on' && v.trim() ? `<i>${v}</i>` : '') + '</b></td>'; }).join('');
 const head = today => '<thead><tr><th></th>' + D1.map((l, i) => `<th scope="col"${i === today ? ' aria-current="date"' : ''}><abbr title="${PLAN.DAYS[i]}" style="text-decoration:none">${l}</abbr></th>`).join('') + '</tr></thead>';
 
 // La regla: una fila por tipo
 $('rule').innerHTML = head(-1) + '<tbody>' +
   `<tr><th scope="row">Movilidad, estiramientos y descarga</th>${cells(() => 'on')}</tr>` +
-  `<tr><th scope="row">Estabilidad y fuerza</th>${cells(d => PLAN.DEF.days.includes(d) ? ' ' : '')}</tr>` +
+  `<tr><th scope="row">Bloque: estabilidad y fuerza</th>${cells(d => PLAN.DEF.days.includes(d) ? ' ' : '')}</tr>` +
   `<tr><th scope="row">Caminar 20–30 min</th>${cells(() => 'on')}</tr>` +
   `<tr><th scope="row">Pausas</th><td colspan="7" style="text-align:left;font-size:14px">Cada 30–45 min sentado</td></tr></tbody>`;
 
@@ -185,7 +185,7 @@ function weeks(st, wk, today) {
   let h = head(today) + '<tbody>';
   ['Esta semana', 'La siguiente'].forEach((name, i) => {
     h += `<tr class="grp"><th colspan="8" scope="colgroup">${name}</th></tr><tr><th scope="row">Diario</th>${cells(() => 'on')}</tr>`;
-    h += `<tr><th scope="row">Fuerza</th>${cells(d => { const p = PLAN.dayPlan(st, d, wk + i); return !p.strengthDay ? '' : p.turn === 'hip' ? 'C' : 'E'; })}</tr>`;
+    h += `<tr><th scope="row">Bloque</th>${cells(d => { const p = PLAN.dayPlan(st, d, wk + i); return !p.strengthDay ? '' : p.turn === 'hip' ? 'C' : 'E'; })}</tr>`;
   });
   return h + '</tbody>';
 }
@@ -195,7 +195,7 @@ try { st = JSON.parse(localStorage.getItem('rutina-plan') || '{}') || {}; } catc
 st = Object.assign({}, PLAN.DEF, PLAN.migrate(st));
 if (!Array.isArray(st.days)) st.days = PLAN.DEF.days.slice();
 const now = new Date(), wk = PLAN.weekIndex(now), ph = PH[st.phase];
-$('mineInfo').textContent = (st.phase === 'm' ? 'Mantenimiento' : 'Fase ' + st.phase + ': ' + ph.name.toLowerCase()) + '.' + (ph.back.length ? '' : ' En esta fase no hay días de fuerza: todos los días son iguales.');
+$('mineInfo').textContent = (st.phase === 'm' ? 'Mantenimiento' : 'Fase ' + st.phase + ': ' + ph.name.toLowerCase()) + '.' + (ph.back.length ? '' : ' En esta fase no hay días de bloque: todos los días son iguales.');
 $('mine').innerHTML = weeks(st, wk, PLAN.dow(now));
 if (!ph.back.length) {
   $('exampleBox').hidden = false;

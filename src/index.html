@@ -157,7 +157,7 @@ header p{margin:0;color:var(--soft);font-size:14px}
   <h4>Fase</h4>
   <div class="opts col" id="optPhase"></div>
   <p id="phaseInfo"></p>
-  <h4>Días de estabilidad y fuerza</h4>
+  <h4>Días de bloque</h4>
   <div class="opts" id="optDays"></div>
 </section>
 <section class="plan" id="sos" aria-label="Ejercicios de emergencia" hidden>
@@ -171,7 +171,7 @@ header p{margin:0;color:var(--soft);font-size:14px}
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="rig.js?v=5"></script>
+<script src="rig.js?v=6"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -446,7 +446,7 @@ function start(d) {
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
-<script src="plan.js?v=5"></script>
+<script src="plan.js?v=6"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -478,7 +478,7 @@ function draw() {
   const extra = [];
   if (p.walk) extra.push('Camina 20–30 minutos.');
   if (p.strengthDay) extra.push('Entre series, descansa 30–60 s.');
-  if (p.strengthDay) extra.push('Los días de fuerza alternan el bloque de espalda y el de cadera.');
+  if (p.strengthDay) extra.push('Los días de bloque alternan el bloque de espalda y el de cadera.');
   $('todayExtra').textContent = extra.join(' ');
   $('weekDaily').textContent = 'Todos los días: ' + PLAN.dailySummary(st).map(low).join(', ') + '.' + (p.hasDays ? ' Además:' : ' En esta fase todos los días son iguales.');
   $('week').hidden = !p.hasDays;

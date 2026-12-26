@@ -11,8 +11,8 @@ Una página para repasar cuando haga falta cómo funciona el plan de `domain/pla
 Página aparte, sin visor 3D, para que los esquemas ocupen toda la pantalla. Se abre desde el enlace «Cómo funciona el plan» de la pestaña Plan y tiene un enlace de vuelta a la rutina.
 
 1. **La regla de la semana:** el tipo de ejercicio decide cada cuánto se hace; la fase decide qué tipos están activos. Esquema de una semana L–D con una fila por tipo.
-2. **Las fases:** la secuencia de las cuatro fases y una matriz de ejercicios por fase. Cada casilla dice si el ejercicio es diario (cuadro lleno), de los días de fuerza (cuadro rayado) o no se hace (vacío). Debajo de cada ejercicio va su zona. Después, el criterio para pasar de cada fase.
-3. **Los días de fuerza:** dos semanas seguidas (esta y la siguiente) con los ajustes guardados en la pestaña Plan: lo diario y, en los días de fuerza, si toca el bloque de espalda (E) o el de cadera (C). Si la fase guardada no tiene días de fuerza, se añade un ejemplo en la fase 3.
+2. **Las fases:** la secuencia de las cuatro fases y una matriz de ejercicios por fase. Cada casilla dice si el ejercicio es diario (cuadro lleno), de los días de bloque (cuadro rayado) o no se hace (vacío). Debajo de cada ejercicio va su zona. Después, el criterio para pasar de cada fase.
+3. **Los días de bloque:** dos semanas seguidas (esta y la siguiente) con los ajustes guardados en la pestaña Plan: lo diario y, en los días de bloque, si toca el bloque de espalda (E) o el de cadera (C). Si la fase guardada no tiene días de bloque, se añade un ejemplo en la fase 3.
 4. **Avanzar, seguir o retroceder:** escala de molestia de 0 a 10 con el límite en 3 y las cuatro reglas (seguir, avanzar, retroceder, fisio).
 5. **Siempre:** caminar, pausas y la rutina de emergencia, que queda fuera del plan.
 

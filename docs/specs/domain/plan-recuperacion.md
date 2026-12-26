@@ -4,7 +4,7 @@ Hay un único plan para la espalda (T12) y la cadera: para el usuario es un solo
 
 Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientativas. La fase es una sola: se avanza cuando las dos zonas cumplen el criterio, así que la que va peor marca el ritmo. En todas las fases: caminar 20–30 min a diario.
 
-| Fase | Semanas | Diario | Días de fuerza (3 por semana) | Criterio para avanzar |
+| Fase | Semanas | Diario | Días de bloque (3 por semana) | Criterio para avanzar |
 |---|---|---|---|---|
 | 1. Calmar y descargar | 1–2 | Movilidad, estiramientos y descarga de cadera | — | Menos molestia y más soltura, en la espalda y en la cadera |
 | 2. Estabilizar | 3–4 | Movilidad, estiramientos y descarga de cadera | Bloque de espalda o bloque de cadera, alternando | Técnica controlada y sin dolor |
@@ -21,7 +21,7 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 | 2 | Gato-vaca, libro abierto, rotación torácica, psoas, inclinación lateral de pie, tracción lateral, tracción axial |
 | 3 y mantenimiento | Gato-vaca, libro abierto, rotación torácica, psoas, inclinación lateral de pie, marcha con paso cómodo |
 
-**Días de fuerza**
+**Días de bloque**
 
 | Fase | Bloque de espalda | Bloque de cadera |
 |---|---|---|
@@ -39,7 +39,9 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 - **Espalda y cadera:** puente con miniband, plancha lateral con rodillas e inclinación lateral de pie.
 - **Espalda:** el resto.
 
-## Días de fuerza
+## Días de bloque
+
+Un día de bloque es un día en el que, además de lo diario, se hace un bloque de estabilidad y fuerza. Se llama así, y no «día de fuerza», porque el contenido cambia con la fase: en la fase 2 el bloque de espalda es solo de estabilidad. Es el único término que usa la app.
 
 Los bloques se alternan: un día el de espalda, el siguiente el de cadera. Así cada sesión dura unos 30 min y no más de una hora.
 

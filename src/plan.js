@@ -9,7 +9,7 @@
   const GLUTEO = ['puente-miniband', 'abduccion-lateral', 'monster-walk', 'almeja'];
 
   // Un único plan para espalda (T12) y cadera. daily: todos los días.
-  // back y hip: los dos bloques de los días de fuerza, que se alternan.
+  // back y hip: los dos bloques de los días de bloque, que se alternan.
   const F3 = { daily: [...BASE, 'marcha'], back: [...ESTAB, ...FUERZA], hip: [...GLUTEO, 'rdl-unipodal', 'plancha-lateral'] };
   const PHASES = {
     1: { name: 'Calmar y descargar', weeks: 'semanas 1–2', daily: [...MOV, 'extension-toalla', 'psoas', 'lateral-pie', ...TRAC, 'deslizamiento-ciatico'], back: [], hip: [], next: 'Menos molestia y más soltura, en la espalda y en la cadera.' },
@@ -39,7 +39,7 @@
   function dayPlan(st, d, wk = 0) {
     const ph = PHASES[st.phase] || PHASES[1], hasDays = ph.back.length > 0;
     const days = st.days.slice().sort((x, y) => x - y), idx = days.indexOf(d), n = wk * days.length + idx;
-    // Los días de fuerza alternan los bloques: uno de espalda, el siguiente de cadera
+    // Los días de bloque alternan los bloques: uno de espalda, el siguiente de cadera
     const turn = idx < 0 || !hasDays ? null : n % 2 === 0 ? 'back' : 'hip';
     let list = turn ? ph[turn].slice() : [];
     // Abducción de lado y almeja trabajan lo mismo (glúteo medio): una en cada día de cadera
@@ -52,11 +52,11 @@
     const p = PHASES[st.phase] ? st.phase : '1';
     return ['Movilidad y estiramientos', p === '1' || p === '2' ? 'Descarga de cadera' : 'Marcha', 'Caminar 20–30 min'];
   }
-  // Lo que se añade un día concreto (bloque de fuerza), o null si es solo lo diario
+  // Lo que se añade un día concreto (bloque), o null si es solo lo diario
   function dayExtra(st, d, wk = 0) {
     const p = dayPlan(st, d, wk);
     if (!p.strengthDay) return null;
-    return p.turn === 'hip' ? 'Fuerza de cadera' : (st.phase === '2' ? 'Estabilidad' : 'Estabilidad y fuerza') + ' de espalda';
+    return p.turn === 'hip' ? 'Bloque de cadera' : 'Bloque de espalda';
   }
   // Número de semana correlativo (cambia cada lunes, hora local)
   function weekIndex(date) {
