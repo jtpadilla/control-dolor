@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Movilidad | Recorrido de las articulaciones (vértebras dorsales) | Movimiento fluido y repetido, sin mantener | Diaria, también con molestia |
 | Estiramiento | Longitud de músculos acortados (psoas, cuadrado lumbar, dorsal) | Posición mantenida 30 s, dos veces, con tirantez suave | Diaria |
-| Descarga de cadera | Tracción suave de la articulación con banda, en flexión limitada | Posición quieta 45–60 s; la goma hace el trabajo y los músculos descansan | Diaria en la fase 1 de cadera |
+| Descarga de cadera | Tracción suave de la articulación con banda, en flexión limitada | Posición quieta 45–60 s; la goma hace el trabajo y los músculos descansan | Diaria en las fases 1 y 2 |
 | Estabilidad | Core profundo que mantiene la columna quieta mientras se mueven brazos y piernas | El esfuerzo es *no moverse* | 3 días/semana |
 | Fuerza | Músculos posturales de espalda alta y entre escápulas; glúteo medio y mayor (cadera) | Repeticiones con esfuerzo que cansan | 3 días/semana |
 | Pausas en el trabajo | Romper la postura sentada | Gesto breve cada 30–45 min. La retracción escapular, 2–3 veces al día | Varias veces al día |
@@ -29,7 +29,7 @@
 
 El deslizamiento del ciático se clasifica como movilidad (movimiento fluido y repetido, sin mantener) y es opcional: solo con síntomas ciáticos. El puente de glúteo se hace siempre con miniband y va en estabilidad. La retracción escapular va en pausas: su dosis es «varias veces al día», no una sesión de fuerza.
 
-**Fuera del plan:** la inclinación pélvica y las rodillas al pecho están en el catálogo como opcionales; ninguna fase las propone.
+**Fuera del plan:** la inclinación pélvica, las rodillas al pecho y la postura del niño lateral están en el catálogo como opcionales; ninguna fase las propone.
 
 **Cómo se complementan:** la movilidad y el estiramiento devuelven el movimiento perdido. La estabilidad y la fuerza lo mantienen y evitan que la postura vuelva a hundirse.
 

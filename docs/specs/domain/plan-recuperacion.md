@@ -1,56 +1,61 @@
 # Dominio: plan de recuperación por fases
 
-Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientativas. En todas las fases: caminar 20–30 min a diario.
+Hay un único plan para la espalda (T12) y la cadera: para el usuario es un solo problema y llevar dos fases por separado solo añadía gestión. Cada ejercicio conserva su zona (espalda, cadera o las dos) como etiqueta.
 
-| Fase | Semanas | Diario | 3 días/semana | Criterio para avanzar |
+Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientativas. La fase es una sola: se avanza cuando las dos zonas cumplen el criterio, así que la que va peor marca el ritmo. En todas las fases: caminar 20–30 min a diario.
+
+| Fase | Semanas | Diario | Días de fuerza (3 por semana) | Criterio para avanzar |
 |---|---|---|---|---|
-| 1. Calmar y recuperar movimiento | 1–2 | Movilidad + estiramientos (10–12 min), micropausas | — | Menos molestia, más soltura |
-| 2. Estabilizar | 3–4 | Movilidad + psoas | Estabilidad: bird-dog, dead bug, puente con miniband, plancha lateral con rodillas | Técnica controlada sin dolor |
-| 3. Fortalecer | 5–8 | Movilidad + psoas | Estabilidad + fuerza: remo con banda, Y-T-W, superman. Sesión de algo más de 30 min: 5 de movilidad, 2 de psoas, unos 17 de estabilidad y unos 9 de fuerza | Ejercicios fáciles → progresar |
-| Mantenimiento | 8+ | Movilidad + psoas + micropausas | Fuerza y estabilidad 2–3 veces/semana + actividad que guste (natación, gimnasio, caminar) | — |
+| 1. Calmar y descargar | 1–2 | Movilidad, estiramientos y descarga de cadera | — | Menos molestia y más soltura, en la espalda y en la cadera |
+| 2. Estabilizar | 3–4 | Movilidad, psoas y descarga de cadera | Bloque de espalda o bloque de cadera, alternando | Técnica controlada y sin dolor |
+| 3. Fortalecer | 5–8 | Movilidad, psoas y marcha | Bloque de espalda o bloque de cadera, alternando | Ejercicios fáciles → progresar |
+| Mantenimiento | 8+ | Movilidad, psoas y marcha | Lo mismo, 2–3 veces por semana, más una actividad que guste (natación, gimnasio, caminar) | — |
 
-## Fase 1: ejercicios
+## Ejercicios por fase
 
-- **Movilidad:** gato-vaca, libro abierto, rotación torácica y extensión torácica sobre toalla.
-- **Estiramientos:** psoas, postura del niño lateral.
-- **Pausas:** extensión de pie con manos en la nuca cada 30–45 min y, en la misma pausa, traslado de peso hacia la izquierda. Retracción escapular sentado, 2–3 veces al día. Las pausas valen para todas las fases.
+**Diario**
 
-## Ejercicios de cadera por fase
-
-La cadera tiene sus propias tres fases. Se avanza igual: por síntomas, no por fecha.
-
-| Fase de cadera | Ejercicios |
+| Fase | Ejercicios |
 |---|---|
-| 1. Descarga y alivio | Tracción lateral con banda, tracción axial boca arriba, deslizamiento del ciático (opcional), inclinación lateral de pie |
-| 2. Estabilizadores | Puente con miniband, abducción tumbado de lado, pasos laterales con miniband, almeja |
-| 3. Integración funcional | Peso muerto rumano a una pierna asistido, plancha lateral con rodillas, marcha con paso cómodo |
+| 1 | Gato-vaca, libro abierto, rotación torácica, extensión torácica sobre toalla, psoas, tracción lateral con banda, tracción axial boca arriba, deslizamiento del ciático (opcional), inclinación lateral de pie |
+| 2 | Gato-vaca, libro abierto, rotación torácica, psoas, tracción lateral, tracción axial |
+| 3 y mantenimiento | Gato-vaca, libro abierto, rotación torácica, psoas, marcha con paso cómodo |
 
-Cadencia de cadera (orientativa, sigue la tabla de clasificación de `ejercicios.md`; no viene pautada de origen):
+**Días de fuerza**
 
-- **Fase 1:** todo a diario.
-- **Fase 2:** las dos tracciones a diario; el resto, los días de estabilidad y fuerza.
-- **Fase 3:** la marcha a diario; el resto, incluidos los ejercicios de la fase 2, los días de estabilidad y fuerza.
+| Fase | Bloque de espalda | Bloque de cadera |
+|---|---|---|
+| 2 | Bird-dog, dead bug, puente con miniband, plancha lateral con rodillas | Puente con miniband, pasos laterales con miniband, abducción tumbado de lado o almeja |
+| 3 y mantenimiento | Lo de la fase 2 más remo con banda, Y-T-W y superman | Lo de la fase 2 más peso muerto rumano a una pierna asistido y plancha lateral con rodillas |
 
-En la espalda, «Movilidad» a diario son gato-vaca, libro abierto y rotación torácica en todas las fases.
+- «Movilidad» a diario son gato-vaca, libro abierto y rotación torácica en todas las fases.
+- El estiramiento de psoas es diario en todas las fases: el psoas acortado por estar sentado es una de las causas que se quieren corregir, y un estiramiento pierde su efecto si se deja.
+- La postura del niño lateral queda fuera del plan, porque lleva la cadera a flexión profunda. El costado lo estira la inclinación lateral de pie. Sigue en el catálogo, con su aviso.
+- **Pausas:** extensión de pie con manos en la nuca cada 30–45 min y, en la misma pausa, traslado de peso hacia la izquierda. Retracción escapular sentado, 2–3 veces al día. Valen para todas las fases.
 
-El estiramiento de psoas también es diario en todas las fases, no solo en la 1: el psoas acortado por estar sentado es una de las causas que se quieren corregir, y un estiramiento pierde su efecto si se deja. Añade unos 2 min a la sesión diaria. La postura del niño lateral y la extensión sobre toalla siguen siendo solo de la fase 1.
+## Zona de cada ejercicio
 
-## Días de fuerza con espalda y cadera a la vez
+- **Cadera:** las dos tracciones, deslizamiento del ciático, abducción de lado, almeja, pasos laterales, peso muerto a una pierna y marcha.
+- **Espalda y cadera:** puente con miniband, plancha lateral con rodillas e inclinación lateral de pie.
+- **Espalda:** el resto.
 
-Si las dos rutinas tienen ejercicios de estabilidad o fuerza, los días se alternan: uno de espalda, el siguiente de cadera. Así cada sesión dura unos 30 min y no más de una hora.
+## Días de fuerza
+
+Los bloques se alternan: un día el de espalda, el siguiente el de cadera. Así cada sesión dura unos 30 min y no más de una hora.
 
 - La alternancia sigue de una semana a otra: con 3 días salen espalda-cadera-espalda una semana y cadera-espalda-cadera la siguiente. Con 4 días salen 2 de cada.
-- Si solo una de las dos tiene ejercicios de fuerza, se hace todos los días de fuerza.
 - La abducción de lado y la almeja se turnan: una en cada día de cadera.
+- El puente (y en la fase 3 la plancha lateral) está en los dos bloques.
 
 ## Tiempos orientativos
 
 | Sesión | Duración |
 |---|---|
-| Fase 1 de espalda, diaria | 10–12 min |
-| Fase 1 de cadera, diaria (tracciones a 2 series, deslizamiento, inclinación lateral) | unos 14 min |
-| Día de espalda en fase 3 | unos 30 min |
+| Fase 1, diaria | unos 25 min (10 de espalda y unos 14 de cadera) |
+| Bloque de espalda en fase 3 | unos 26 min (17 de estabilidad y 9 de fuerza) |
 | Día de cadera en fase 3 | unos 30 min |
+
+Lo diario de las fases 2 y 3 es más corto que el de la fase 1; no está medido.
 
 Si el cuadrado lumbar de un lado está cargado, la plancha lateral se hace solo apoyado sobre el lado contrario hasta consultarlo con el fisio.
 

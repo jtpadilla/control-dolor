@@ -1,6 +1,6 @@
 # Rutina T12 y cadera
 
-Aplicación web estática con un monigote 3D animado que enseña una rutina de ejercicios para molestias en la zona dorsolumbar (vértebra T12), causadas por muchas horas sentado programando. Incluye también una rutina de ejercicios de cadera.
+Aplicación web estática con un monigote 3D animado que enseña una rutina de ejercicios para molestias en la zona dorsolumbar (vértebra T12), causadas por muchas horas sentado programando. Incluye también ejercicios de cadera. Espalda y cadera forman un único plan por fases.
 
 Specs en dos niveles:
 
@@ -13,7 +13,7 @@ Lee la spec de dominio antes de tocar una feature. Si cambias el comportamiento,
 
 ```
 src/index.html        UI, escena Three.js, cámara orbital, línea de tiempo y pestaña Plan
-src/planes.html       Explicación de los planes con esquemas (se dibuja con plan.js y rig.js)
+src/planes.html       Explicación del plan con esquemas (se dibuja con plan.js y rig.js)
 src/rig.js            Monigote (FK), posturas base y catálogo de ejercicios (EX)
 src/plan.js           Plan por fases: qué toca cada día, avisos y micropausas (sin DOM)
 tools/check-poses.js  Alturas y posiciones de las articulaciones en cada fase (Node)
