@@ -1,15 +1,17 @@
 // Plan de recuperación por fases: qué toca cada día. Reglas en docs/specs/domain/plan-recuperacion.md.
 (function (G) {
   const MOV = ['gato-vaca', 'libro-abierto', 'rotacion-toracica'];
+  // A diario en todas las fases: la movilidad y el estiramiento de psoas
+  const BASE = [...MOV, 'psoas'];
   const ESTAB = ['bird-dog', 'dead-bug', 'puente-miniband', 'plancha-lateral'];
   const FUERZA = ['remo-banda', 'ytw', 'superman'];
 
   // Espalda (T12). daily: todos los días. days: solo los días de estabilidad y fuerza.
   const BACK = {
     1: { name: 'Calmar y recuperar movimiento', weeks: 'semanas 1–2', daily: [...MOV, 'extension-toalla', 'psoas', 'nino-lateral'], days: [], walk: true, next: 'Menos molestia y más soltura.' },
-    2: { name: 'Estabilizar', weeks: 'semanas 3–4', daily: MOV, days: ESTAB, walk: true, next: 'Técnica controlada y sin dolor.' },
-    3: { name: 'Fortalecer', weeks: 'semanas 5–8', daily: MOV, days: [...ESTAB, ...FUERZA], walk: true, next: 'Los ejercicios resultan fáciles. Entonces progresa con más repeticiones, una banda más dura o más segundos de plancha.' },
-    m: { name: 'Mantenimiento', weeks: 'a partir de la semana 8', daily: MOV, days: [...ESTAB, ...FUERZA], walk: true, next: null }
+    2: { name: 'Estabilizar', weeks: 'semanas 3–4', daily: BASE, days: ESTAB, walk: true, next: 'Técnica controlada y sin dolor.' },
+    3: { name: 'Fortalecer', weeks: 'semanas 5–8', daily: BASE, days: [...ESTAB, ...FUERZA], walk: true, next: 'Los ejercicios resultan fáciles. Entonces progresa con más repeticiones, una banda más dura o más segundos de plancha.' },
+    m: { name: 'Mantenimiento', weeks: 'a partir de la semana 8', daily: BASE, days: [...ESTAB, ...FUERZA], walk: true, next: null }
   };
   // Cadera. 0 = sin rutina de cadera.
   const HIP = {
@@ -46,7 +48,7 @@
   // Resumen de un día para la rejilla semanal
   function daySummary(st, d, wk = 0) {
     const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, p = dayPlan(st, d, wk), out = [];
-    out.push(st.back === '1' ? 'Movilidad y estiramientos' : 'Movilidad');
+    out.push(st.back === '1' ? 'Movilidad y estiramientos' : 'Movilidad y psoas');
     if (h) out.push(st.hip === '3' ? 'Marcha' : 'Descarga de cadera');
     const estab = st.back === '2' ? 'Estabilidad' : 'Estabilidad y fuerza';
     if (p.strengthDay) out.push(p.turn === 'back' ? estab + ' de espalda' : p.turn === 'hip' || !b.days.length ? 'Fuerza de cadera' : estab);

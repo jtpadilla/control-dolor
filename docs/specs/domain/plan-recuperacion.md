@@ -5,9 +5,9 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 | Fase | Semanas | Diario | 3 días/semana | Criterio para avanzar |
 |---|---|---|---|---|
 | 1. Calmar y recuperar movimiento | 1–2 | Movilidad + estiramientos (10–12 min), micropausas | — | Menos molestia, más soltura |
-| 2. Estabilizar | 3–4 | Movilidad | Estabilidad: bird-dog, dead bug, puente con miniband, plancha lateral con rodillas | Técnica controlada sin dolor |
-| 3. Fortalecer | 5–8 | Movilidad | Estabilidad + fuerza: remo con banda, Y-T-W, superman. Sesión de unos 30 min: 5 de movilidad, unos 17 de estabilidad y unos 9 de fuerza | Ejercicios fáciles → progresar |
-| Mantenimiento | 8+ | Movilidad + micropausas | Fuerza y estabilidad 2–3 veces/semana + actividad que guste (natación, gimnasio, caminar) | — |
+| 2. Estabilizar | 3–4 | Movilidad + psoas | Estabilidad: bird-dog, dead bug, puente con miniband, plancha lateral con rodillas | Técnica controlada sin dolor |
+| 3. Fortalecer | 5–8 | Movilidad + psoas | Estabilidad + fuerza: remo con banda, Y-T-W, superman. Sesión de algo más de 30 min: 5 de movilidad, 2 de psoas, unos 17 de estabilidad y unos 9 de fuerza | Ejercicios fáciles → progresar |
+| Mantenimiento | 8+ | Movilidad + psoas + micropausas | Fuerza y estabilidad 2–3 veces/semana + actividad que guste (natación, gimnasio, caminar) | — |
 
 ## Fase 1: ejercicios
 
@@ -32,6 +32,8 @@ Cadencia de cadera (orientativa, sigue la tabla de clasificación de `ejercicios
 - **Fase 3:** la marcha a diario; el resto, incluidos los ejercicios de la fase 2, los días de estabilidad y fuerza.
 
 En la espalda, «Movilidad» a diario son gato-vaca, libro abierto y rotación torácica en todas las fases.
+
+El estiramiento de psoas también es diario en todas las fases, no solo en la 1: el psoas acortado por estar sentado es una de las causas que se quieren corregir, y un estiramiento pierde su efecto si se deja. Añade unos 2 min a la sesión diaria. La postura del niño lateral y la extensión sobre toalla siguen siendo solo de la fase 1.
 
 ## Días de fuerza con espalda y cadera a la vez
 
