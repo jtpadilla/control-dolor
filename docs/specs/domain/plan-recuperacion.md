@@ -7,9 +7,9 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 | Fase | Semanas | Diario | Días de fuerza (3 por semana) | Criterio para avanzar |
 |---|---|---|---|---|
 | 1. Calmar y descargar | 1–2 | Movilidad, estiramientos y descarga de cadera | — | Menos molestia y más soltura, en la espalda y en la cadera |
-| 2. Estabilizar | 3–4 | Movilidad, psoas y descarga de cadera | Bloque de espalda o bloque de cadera, alternando | Técnica controlada y sin dolor |
-| 3. Fortalecer | 5–8 | Movilidad, psoas y marcha | Bloque de espalda o bloque de cadera, alternando | Ejercicios fáciles → progresar |
-| Mantenimiento | 8+ | Movilidad, psoas y marcha | Lo mismo, 2–3 veces por semana, más una actividad que guste (natación, gimnasio, caminar) | — |
+| 2. Estabilizar | 3–4 | Movilidad, estiramientos y descarga de cadera | Bloque de espalda o bloque de cadera, alternando | Técnica controlada y sin dolor |
+| 3. Fortalecer | 5–8 | Movilidad, estiramientos y marcha | Bloque de espalda o bloque de cadera, alternando | Ejercicios fáciles → progresar |
+| Mantenimiento | 8+ | Movilidad, estiramientos y marcha | Lo mismo, 2–3 veces por semana, más una actividad que guste (natación, gimnasio, caminar) | — |
 
 ## Ejercicios por fase
 
@@ -18,8 +18,8 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 | Fase | Ejercicios |
 |---|---|
 | 1 | Gato-vaca, libro abierto, rotación torácica, extensión torácica sobre toalla, psoas, tracción lateral con banda, tracción axial boca arriba, deslizamiento del ciático (opcional), inclinación lateral de pie |
-| 2 | Gato-vaca, libro abierto, rotación torácica, psoas, tracción lateral, tracción axial |
-| 3 y mantenimiento | Gato-vaca, libro abierto, rotación torácica, psoas, marcha con paso cómodo |
+| 2 | Gato-vaca, libro abierto, rotación torácica, psoas, inclinación lateral de pie, tracción lateral, tracción axial |
+| 3 y mantenimiento | Gato-vaca, libro abierto, rotación torácica, psoas, inclinación lateral de pie, marcha con paso cómodo |
 
 **Días de fuerza**
 
@@ -29,7 +29,7 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 | 3 y mantenimiento | Lo de la fase 2 más remo con banda, Y-T-W y superman | Lo de la fase 2 más peso muerto rumano a una pierna asistido y plancha lateral con rodillas |
 
 - «Movilidad» a diario son gato-vaca, libro abierto y rotación torácica en todas las fases.
-- El estiramiento de psoas es diario en todas las fases: el psoas acortado por estar sentado es una de las causas que se quieren corregir, y un estiramiento pierde su efecto si se deja.
+- «Estiramientos» a diario son el de psoas y la inclinación lateral de pie, en todas las fases: el psoas acortado por estar sentado y el costado acortado son causas que se quieren corregir, y un estiramiento pierde su efecto si se deja.
 - La postura del niño lateral queda fuera del plan, porque lleva la cadera a flexión profunda. El costado lo estira la inclinación lateral de pie. Sigue en el catálogo, con su aviso.
 - **Pausas:** extensión de pie con manos en la nuca cada 30–45 min y, en la misma pausa, traslado de peso hacia la izquierda. Retracción escapular sentado, 2–3 veces al día. Valen para todas las fases.
 

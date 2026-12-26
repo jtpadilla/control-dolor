@@ -1,8 +1,8 @@
 // Plan de recuperación por fases: qué toca cada día. Reglas en docs/specs/domain/plan-recuperacion.md.
 (function (G) {
   const MOV = ['gato-vaca', 'libro-abierto', 'rotacion-toracica'];
-  // A diario en todas las fases: la movilidad y el estiramiento de psoas
-  const BASE = [...MOV, 'psoas'];
+  // A diario en todas las fases: la movilidad y los dos estiramientos (psoas y costado)
+  const BASE = [...MOV, 'psoas', 'lateral-pie'];
   const TRAC = ['traccion-lateral', 'traccion-axial'];
   const ESTAB = ['bird-dog', 'dead-bug', 'puente-miniband', 'plancha-lateral'];
   const FUERZA = ['remo-banda', 'ytw', 'superman'];
@@ -12,7 +12,7 @@
   // back y hip: los dos bloques de los días de fuerza, que se alternan.
   const F3 = { daily: [...BASE, 'marcha'], back: [...ESTAB, ...FUERZA], hip: [...GLUTEO, 'rdl-unipodal', 'plancha-lateral'] };
   const PHASES = {
-    1: { name: 'Calmar y descargar', weeks: 'semanas 1–2', daily: [...MOV, 'extension-toalla', 'psoas', ...TRAC, 'deslizamiento-ciatico', 'lateral-pie'], back: [], hip: [], next: 'Menos molestia y más soltura, en la espalda y en la cadera.' },
+    1: { name: 'Calmar y descargar', weeks: 'semanas 1–2', daily: [...MOV, 'extension-toalla', 'psoas', 'lateral-pie', ...TRAC, 'deslizamiento-ciatico'], back: [], hip: [], next: 'Menos molestia y más soltura, en la espalda y en la cadera.' },
     2: { name: 'Estabilizar', weeks: 'semanas 3–4', daily: [...BASE, ...TRAC], back: ESTAB, hip: GLUTEO, next: 'Técnica controlada y sin dolor.' },
     3: { name: 'Fortalecer', weeks: 'semanas 5–8', ...F3, next: 'Los ejercicios resultan fáciles. Entonces progresa con más repeticiones, una banda más dura o más segundos de plancha.' },
     m: { name: 'Mantenimiento', weeks: 'a partir de la semana 8', ...F3, next: null }
@@ -50,7 +50,7 @@
   // Resumen de lo que se hace todos los días, igual de lunes a domingo
   function dailySummary(st) {
     const p = PHASES[st.phase] ? st.phase : '1';
-    return [p === '1' ? 'Movilidad y estiramientos' : 'Movilidad y psoas', p === '1' || p === '2' ? 'Descarga de cadera' : 'Marcha', 'Caminar 20–30 min'];
+    return ['Movilidad y estiramientos', p === '1' || p === '2' ? 'Descarga de cadera' : 'Marcha', 'Caminar 20–30 min'];
   }
   // Lo que se añade un día concreto (bloque de fuerza), o null si es solo lo diario
   function dayExtra(st, d, wk = 0) {
