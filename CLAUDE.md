@@ -13,6 +13,7 @@ Lee la spec de dominio antes de tocar una feature. Si cambias el comportamiento,
 
 ```
 src/index.html        UI, escena Three.js, cámara orbital, línea de tiempo y pestaña Plan
+src/planes.html       Explicación de los planes con esquemas (se dibuja con plan.js y rig.js)
 src/rig.js            Monigote (FK), posturas base y catálogo de ejercicios (EX)
 src/plan.js           Plan por fases: qué toca cada día, avisos y micropausas (sin DOM)
 tools/check-poses.js  Alturas y posiciones de las articulaciones en cada fase (Node)
@@ -44,3 +45,4 @@ Al cambiar una postura, comprueba con `check-poses.js` que los puntos de apoyo q
 - Cadera: no añadas ejercicios con flexión profunda de cadera, ni con flexión combinada con aducción y rotación interna. Excepción ya decidida: `rodilla-pecho` y `paloma` en el grupo de emergencia, con aviso (`warn`).
 - Mobile first: el visor ocupa unos 58vh en el móvil. A partir de 900 px pasa a dos columnas con el visor fijo.
 - Código plano, sin bundler, legible para editar.
+- Versión de los scripts: `index.html` y `planes.html` cargan `rig.js?v=N` y `plan.js?v=N`. Al cambiar cualquiera de los dos scripts, sube `N` en las dos páginas, para que el navegador no mezcle un `index.html` nuevo con un script viejo en caché.
