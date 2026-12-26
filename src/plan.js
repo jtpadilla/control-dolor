@@ -45,15 +45,20 @@
     }
     return { daily: merge(b.daily, h ? h.daily : [], h), days: list, strengthDay: list.length > 0, turn, walk: !!b.walk, hasDays: b.days.length + hipDays.length > 0 };
   }
-  // Resumen de un día para la rejilla semanal
-  function daySummary(st, d, wk = 0) {
-    const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, p = dayPlan(st, d, wk), out = [];
+  // Resumen de lo que se hace todos los días, igual de lunes a domingo
+  function dailySummary(st) {
+    const b = BACK[st.back] || BACK[1], h = HIP[st.hip] || null, out = [];
     out.push(st.back === '1' ? 'Movilidad y estiramientos' : 'Movilidad y psoas');
     if (h) out.push(st.hip === '3' ? 'Marcha' : 'Descarga de cadera');
-    const estab = st.back === '2' ? 'Estabilidad' : 'Estabilidad y fuerza';
-    if (p.strengthDay) out.push(p.turn === 'back' ? estab + ' de espalda' : p.turn === 'hip' || !b.days.length ? 'Fuerza de cadera' : estab);
-    if (p.walk) out.push('Caminar 20–30 min');
+    if (b.walk) out.push('Caminar 20–30 min');
     return out;
+  }
+  // Lo que se añade un día concreto (estabilidad y fuerza), o null si es solo lo diario
+  function dayExtra(st, d, wk = 0) {
+    const b = BACK[st.back] || BACK[1], p = dayPlan(st, d, wk);
+    if (!p.strengthDay) return null;
+    const estab = st.back === '2' ? 'Estabilidad' : 'Estabilidad y fuerza';
+    return p.turn === 'back' ? estab + ' de espalda' : p.turn === 'hip' || !b.days.length ? 'Fuerza de cadera' : estab;
   }
   // Número de semana correlativo (cambia cada lunes, hora local)
   function weekIndex(date) {
@@ -94,6 +99,6 @@
     return { min, due: min >= 30, late: min >= 45 };
   }
 
-  const api = { BACK, HIP, DAYS, DEF, dayPlan, daySummary, weekIndex, weekOf, iso, dow, setLog, advice, pauseState };
+  const api = { BACK, HIP, DAYS, DEF, dayPlan, dailySummary, dayExtra, weekIndex, weekOf, iso, dow, setLog, advice, pauseState };
   if (typeof module !== 'undefined') module.exports = api; else G.PLAN = api;
 })(this);
