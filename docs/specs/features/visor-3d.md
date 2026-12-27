@@ -6,7 +6,7 @@
 
 - **Animación:** lista de 33 ejercicios agrupados por categoría (ver `domain/ejercicios.md`). Al elegir uno, el monigote lo hace en bucle.
 - **Fase actual:** etiqueta arriba a la izquierda. Leyenda "Zona T12" arriba a la derecha, con el marcador amarillo en la base de `sp2`.
-- **Ficha:** categoría, nombre, dosis, pasos numerados y, si el ejercicio tiene `warn`, un aviso debajo de los pasos.
+- **Ficha:** categoría y, si el ejercicio está en alguna fase del plan, su zona («Estabilidad · Espalda y cadera»; ver «Zona de cada ejercicio» en `domain/plan-recuperacion.md`). Los que quedan fuera del plan (emergencia, pausas y opcionales) solo llevan la categoría. Después nombre, dosis, pasos numerados y, si el ejercicio tiene `warn`, un aviso debajo de los pasos.
 - **Controles:** anterior, reproducir/pausar, siguiente, velocidad 1× / 0,5× y recentrar la vista. Las flechas ← → del teclado cambian de ejercicio.
 - **Secuencia:** anterior y siguiente recorren la secuencia activa, que es la lista desde la que se eligió el ejercicio: el catálogo entero («Todos»), la lista de hoy del plan («Hoy»), la de la pausa («Pausa») o la de emergencia («Emergencia»). Es circular. Si se llega a un ejercicio que no está en la secuencia (por el hash de la URL), vuelve a ser el catálogo. No se conserva al recargar.
 - **Barra de secuencia:** entre el visor y la ficha, para no tener que bajar a la lista.

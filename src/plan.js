@@ -21,6 +21,8 @@
   // Zona de cada ejercicio: solo es una etiqueta, el plan es uno
   const Z_HIP = [...TRAC, 'deslizamiento-ciatico', 'abduccion-lateral', 'almeja', 'monster-walk', 'rdl-unipodal', 'marcha'];
   const Z_BOTH = ['puente-miniband', 'plancha-lateral', 'lateral-pie'];
+  // Ejercicios que propone alguna fase: solo esos tienen zona
+  const inPlan = id => ORDER.some(k => ['daily', 'back', 'hip'].some(g => PHASES[k][g].includes(id)));
   const zone = id => Z_BOTH.includes(id) ? 'Espalda y cadera' : Z_HIP.includes(id) ? 'Cadera' : 'Espalda';
 
   const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -123,6 +125,6 @@
     return { min, due: min >= 30, late: min >= 45 };
   }
 
-  const api = { PHASES, ORDER, DAYS, DEF, LABEL, zone, migrate, turnOf, setBlock, lastBlock, nextTurn, dayPlan, dailySummary, weekDates, daysBetween, weekOf, iso, dow, setLog, advice, pauseState };
+  const api = { PHASES, ORDER, DAYS, DEF, LABEL, zone, inPlan, migrate, turnOf, setBlock, lastBlock, nextTurn, dayPlan, dailySummary, weekDates, daysBetween, weekOf, iso, dow, setLog, advice, pauseState };
   if (typeof module !== 'undefined') module.exports = api; else G.PLAN = api;
 })(this);
