@@ -104,14 +104,13 @@ thead th{border-top:0;font-size:14px;color:var(--soft);vertical-align:bottom}
 <table id="next"></table>
 
 <h2>Los días de bloque</h2>
-<p>Los días de bloque alternan dos bloques: un día el de espalda (E) y el siguiente el de cadera (C). Así la sesión no pasa de unos 30 min. La alternancia sigue de una semana a otra.</p>
-<h3>Tu semana, con los ajustes de la pestaña Plan</h3>
+<p>No hay días fijos: cada día eliges en la pestaña Plan si es solo lo diario o si haces un bloque, y cuál. Son unos 3 bloques por semana, con al menos un día de descanso entre dos.</p>
+<p>Los bloques se alternan: una vez el de espalda (E) y la siguiente el de cadera (C). Así la sesión no pasa de unos 30 min. La alternancia sigue de una semana a otra, y la pestaña Plan recuerda cuál fue el último.</p>
+<h3>Ejemplo: dos semanas con tres bloques</h3>
+<table class="wk" id="example"></table>
+<h3>Tu semana, con lo elegido en la pestaña Plan</h3>
 <p class="soft" id="mineInfo"></p>
 <table class="wk" id="mine"></table>
-<div id="exampleBox" hidden>
-  <h3>Ejemplo: en la fase 3</h3>
-  <table class="wk" id="example"></table>
-</div>
 <div class="legend">
   <span><i class="sq d"></i>Lo diario</span>
   <span><i class="sq w"></i>Bloque: E espalda, C cadera</span>
@@ -140,8 +139,8 @@ thead th{border-top:0;font-size:14px;color:var(--soft);vertical-align:bottom}
 <p><a href="index.html">← Volver a la rutina</a></p>
 </main>
 
-<script src="rig.js?v=6"></script>
-<script src="plan.js?v=6"></script>
+<script src="rig.js?v=7"></script>
+<script src="plan.js?v=7"></script>
 <script>
 // Todo se dibuja a partir de plan.js y rig.js: si cambia el plan, cambia esta página.
 const EX = T12.EX, byId = Object.fromEntries(EX.map(e => [e.id, e])), $ = id => document.getElementById(id);
@@ -173,34 +172,28 @@ $('next').innerHTML = COLS.filter(([k]) => PH[k].next).map(([k]) => `<tr><th sco
 const cells = f => D1.map((_, d) => { const v = f(d); return '<td><b' + (v === 'on' ? ' class="on"' : v ? ' class="w"' : '') + '>' + (v && v !== 'on' && v.trim() ? `<i>${v}</i>` : '') + '</b></td>'; }).join('');
 const head = today => '<thead><tr><th></th>' + D1.map((l, i) => `<th scope="col"${i === today ? ' aria-current="date"' : ''}><abbr title="${PLAN.DAYS[i]}" style="text-decoration:none">${l}</abbr></th>`).join('') + '</tr></thead>';
 
+// Días de bloque de los ejemplos: lunes, miércoles y viernes
+const EXD = [0, 2, 4];
 // La regla: una fila por tipo
 $('rule').innerHTML = head(-1) + '<tbody>' +
   `<tr><th scope="row">Movilidad, estiramientos y descarga</th>${cells(() => 'on')}</tr>` +
-  `<tr><th scope="row">Bloque: estabilidad y fuerza</th>${cells(d => PLAN.DEF.days.includes(d) ? ' ' : '')}</tr>` +
+  `<tr><th scope="row">Bloque: estabilidad y fuerza</th>${cells(d => EXD.includes(d) ? ' ' : '')}</tr>` +
   `<tr><th scope="row">Caminar 20–30 min</th>${cells(() => 'on')}</tr>` +
   `<tr><th scope="row">Pausas</th><td colspan="7" style="text-align:left;font-size:14px">Cada 30–45 min sentado</td></tr></tbody>`;
 
-// Dos semanas seguidas con un estado dado
-function weeks(st, wk, today) {
-  let h = head(today) + '<tbody>';
-  ['Esta semana', 'La siguiente'].forEach((name, i) => {
-    h += `<tr class="grp"><th colspan="8" scope="colgroup">${name}</th></tr><tr><th scope="row">Diario</th>${cells(() => 'on')}</tr>`;
-    h += `<tr><th scope="row">Bloque</th>${cells(d => { const p = PLAN.dayPlan(st, d, wk + i); return !p.strengthDay ? '' : p.turn === 'hip' ? 'C' : 'E'; })}</tr>`;
-  });
-  return h + '</tbody>';
-}
-// Solo lectura: los ajustes de la pestaña Plan
+const daily = `<tr><th scope="row">Diario</th>${cells(() => 'on')}</tr>`;
+// Ejemplo: dos semanas seguidas, alternando los bloques
+$('example').innerHTML = head(-1) + '<tbody>' + ['Una semana', 'La siguiente'].map((name, i) =>
+  `<tr class="grp"><th colspan="8" scope="colgroup">${name}</th></tr>` + daily +
+  `<tr><th scope="row">Bloque</th>${cells(d => { const k = EXD.indexOf(d); return k < 0 ? '' : (i * EXD.length + k) % 2 ? 'C' : 'E'; })}</tr>`).join('') + '</tbody>';
+// Solo lectura: la fase y los bloques elegidos esta semana en la pestaña Plan
 let st = {};
 try { st = JSON.parse(localStorage.getItem('rutina-plan') || '{}') || {}; } catch (e) {}
 st = Object.assign({}, PLAN.DEF, PLAN.migrate(st));
-if (!Array.isArray(st.days)) st.days = PLAN.DEF.days.slice();
-const now = new Date(), wk = PLAN.weekIndex(now), ph = PH[st.phase];
-$('mineInfo').textContent = (st.phase === 'm' ? 'Mantenimiento' : 'Fase ' + st.phase + ': ' + ph.name.toLowerCase()) + '.' + (ph.back.length ? '' : ' En esta fase no hay días de bloque: todos los días son iguales.');
-$('mine').innerHTML = weeks(st, wk, PLAN.dow(now));
-if (!ph.back.length) {
-  $('exampleBox').hidden = false;
-  $('example').innerHTML = weeks(Object.assign({}, st, { phase: '3' }), wk, -1);
-}
+const now = new Date(), ph = PH[st.phase], week = PLAN.weekDates(now);
+$('mineInfo').textContent = (st.phase === 'm' ? 'Mantenimiento' : 'Fase ' + st.phase + ': ' + ph.name.toLowerCase()) + '.' + (ph.back.length ? ' Los días que aún no han llegado salen vacíos.' : ' En esta fase no hay días de bloque: todos los días son iguales.');
+$('mine').innerHTML = head(PLAN.dow(now)) + '<tbody>' + daily +
+  `<tr><th scope="row">Bloque</th>${cells(d => { const t = PLAN.dayPlan(st, week[d]).turn; return !t ? '' : t === 'hip' ? 'C' : 'E'; })}</tr></tbody>`;
 
 $('scale').innerHTML = Array.from({ length: 11 }, (_, v) => `<b${v > 3 ? ' class="no"' : ''}>${v}</b>`).join('');
 $('pauses').innerHTML = link('extension-pie') + ' y ' + link('traslado-peso').replace('>T', '>t') + ' cada 30–45 min sentado. ' + link('retraccion') + ', 2–3 veces al día.';

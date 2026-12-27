@@ -128,7 +128,14 @@ header p{margin:0;color:var(--soft);font-size:14px}
 <nav class="list" id="list" aria-label="Ejercicios"></nav>
 <section class="plan" id="plan" aria-label="Plan de recuperación" hidden>
   <h3 id="todayTitle"></h3>
-  <p class="soft" id="phaseNow"></p>
+  <h4>Fase</h4>
+  <div class="opts" id="optPhase"></div>
+  <p class="soft" id="phaseInfo"></p>
+  <div id="turnBox">
+    <h4>Hoy toca</h4>
+    <div class="opts" id="optTurn"></div>
+    <p class="soft" id="turnInfo"></p>
+  </div>
   <p><a href="planes.html">Cómo funciona el plan</a></p>
   <div id="advice"></div>
   <div class="list" id="today"></div>
@@ -151,14 +158,6 @@ header p{margin:0;color:var(--soft);font-size:14px}
   <div class="opts" id="optLog"></div>
   <svg id="chart" viewBox="0 0 320 120" role="img" aria-label="Evolución semanal de la molestia"></svg>
   <p class="soft" id="logInfo"></p>
-
-  <h3>Ajustes</h3>
-  <p class="soft">Se pasa de fase cuando baja la molestia, no por fecha.</p>
-  <h4>Fase</h4>
-  <div class="opts col" id="optPhase"></div>
-  <p id="phaseInfo"></p>
-  <h4>Días de bloque</h4>
-  <div class="opts" id="optDays"></div>
 </section>
 <section class="plan" id="sos" aria-label="Ejercicios de emergencia" hidden>
   <h3>Cuando se bloquea el lado derecho</h3>
@@ -171,7 +170,7 @@ header p{margin:0;color:var(--soft);font-size:14px}
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="rig.js?v=6"></script>
+<script src="rig.js?v=7"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -446,7 +445,7 @@ function start(d) {
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
-<script src="plan.js?v=6"></script>
+<script src="plan.js?v=7"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -458,34 +457,43 @@ let st = {};
 try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
 // migrate: los estados de cuando había dos planes pasan a la fase única
 st = Object.assign({}, PLAN.DEF, PLAN.migrate(st));
-if (!Array.isArray(st.days)) st.days = PLAN.DEF.days.slice();
 if (!Array.isArray(st.log)) st.log = [];
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 const btn = (label, on, data, aria) => `<button aria-pressed="${on}" ${data}${aria ? ` aria-label="${esc(aria)}"` : ''}>${esc(label)}</button>`;
 // zone: en las listas del plan, cada ejercicio lleva debajo su zona (espalda, cadera o las dos)
 const exList = (ids, zone) => ids.filter(id => byId[id]).map(id => `<button data-id="${id}"><div>${esc(byId[id].name)}${zone ? `<small>${PLAN.zone(id)}</small>` : ''}</div><span>${esc(byId[id].dose)}</span></button>`).join('');
 function draw() {
-  const now = new Date(), d = PLAN.dow(now), wk = PLAN.weekIndex(now), p = PLAN.dayPlan(st, d, wk), ph = PLAN.PHASES[st.phase];
-  const low = t => t.charAt(0).toLowerCase() + t.slice(1), extraToday = PLAN.dayExtra(st, d, wk);
+  const now = new Date(), d = PLAN.dow(now), today = PLAN.iso(now), p = PLAN.dayPlan(st, today), ph = PLAN.PHASES[st.phase];
+  const low = t => t.charAt(0).toLowerCase() + t.slice(1);
   $('optPhase').innerHTML = PLAN.ORDER.map(v => btn(v === 'm' ? PLAN.PHASES[v].name : v + ' · ' + PLAN.PHASES[v].name, st.phase === v, `data-phase="${v}"`)).join('');
-  $('phaseInfo').textContent = ph.next ? 'Para pasar de fase (' + ph.weeks + ', orientativo): ' + low(ph.next) + ' Se avanza cuando lo cumplen la espalda y la cadera.' : '';
-  $('phaseNow').textContent = (st.phase === 'm' ? 'Mantenimiento' : 'Fase ' + st.phase + ': ' + low(ph.name)) + '. Se cambia en Ajustes, al final de esta pestaña.';
-  $('optDays').innerHTML = PLAN.DAYS.map((n, i) => btn(n.slice(0, 1), st.days.includes(i), `data-day="${i}"`, n)).join('');
+  $('phaseInfo').textContent = 'Se pasa de fase cuando baja la molestia, no por fecha.' + (ph.next ? ' Para avanzar (' + ph.weeks + ', orientativo): ' + low(ph.next) : '');
+  // Qué clase de día es hoy: lo elige el usuario, no el día de la semana
+  $('turnBox').hidden = !p.hasDays;
+  $('optTurn').innerHTML = btn('Solo lo diario', !p.turn, 'data-turn=""') + ['back', 'hip'].map(k => btn(PLAN.LABEL[k], p.turn === k, `data-turn="${k}"`)).join('');
+  const week = PLAN.weekDates(now), done = week.filter(x => PLAN.turnOf(st, x)).length, lastB = PLAN.lastBlock(st, today);
+  const info = [];
+  if (lastB) {
+    const n = PLAN.daysBetween(lastB.date, today);
+    info.push('Último bloque: el de ' + (lastB.turn === 'hip' ? 'cadera' : 'espalda') + ', ' + (n === 1 ? 'ayer' : 'hace ' + n + ' días') + '.');
+    if (!p.turn) info.push(n === 1 ? 'Deja un día de descanso entre bloques.' : 'El siguiente es el de ' + (PLAN.nextTurn(st, today) === 'hip' ? 'cadera' : 'espalda') + '.');
+  } else if (!p.turn) info.push('Los bloques se alternan: empieza por el de espalda.');
+  info.push('Esta semana: ' + done + ' de 3 bloques.');
+  $('turnInfo').textContent = info.join(' ');
   $('advice').innerHTML = PLAN.advice(st, now).map(t => `<p class="advice">${esc(t)}</p>`).join('');
-  $('todayTitle').textContent = 'Hoy, ' + PLAN.DAYS[d].toLowerCase() + (p.hasDays ? ': ' + (extraToday ? low(extraToday) : 'solo lo diario') : '');
+  $('todayTitle').textContent = 'Hoy, ' + PLAN.DAYS[d].toLowerCase() + (p.hasDays ? ': ' + (p.label ? low(p.label) : 'solo lo diario') : '');
   $('today').innerHTML = '<h3>Todos los días</h3>' + exList(p.daily, true) +
-    (p.strengthDay ? `<h3>${esc(extraToday)}</h3>` + exList(p.days, true) : '');
+    (p.strengthDay ? `<h3>${esc(p.label)}</h3>` + exList(p.days, true) : '');
   const extra = [];
   if (p.walk) extra.push('Camina 20–30 minutos.');
   if (p.strengthDay) extra.push('Entre series, descansa 30–60 s.');
-  if (p.strengthDay) extra.push('Los días de bloque alternan el bloque de espalda y el de cadera.');
   $('todayExtra').textContent = extra.join(' ');
-  $('weekDaily').textContent = 'Todos los días: ' + PLAN.dailySummary(st).map(low).join(', ') + '.' + (p.hasDays ? ' Además:' : ' En esta fase todos los días son iguales.');
+  $('weekDaily').textContent = 'Todos los días: ' + PLAN.dailySummary(st).map(low).join(', ') + '.' + (p.hasDays ? ' Los bloques de esta semana:' : ' En esta fase todos los días son iguales.');
   $('week').hidden = !p.hasDays;
-  $('week').innerHTML = PLAN.DAYS.map((n, i) => `<tr${i === d ? ' aria-current="date"' : ''}><th scope="row">${n}</th><td>${esc(PLAN.dayExtra(st, i, wk) || '—')}</td></tr>`).join('');
+  // Lo elegido cada día; los días que aún no han llegado quedan en blanco
+  $('week').innerHTML = PLAN.DAYS.map((n, i) => `<tr${i === d ? ' aria-current="date"' : ''}><th scope="row">${n}</th><td>${i > d ? '' : esc(PLAN.LABEL[PLAN.turnOf(st, week[i])] || '—')}</td></tr>`).join('');
   const worse = st.worse === PLAN.iso(now);
   $('optWorse').innerHTML = btn('Igual o mejor', !worse, 'data-worse="0"') + btn('Peor', worse, 'data-worse="1"');
-  const week = PLAN.weekOf(now), cur = st.log.find(e => e.week === week);
+  const cur = st.log.find(e => e.week === PLAN.weekOf(now));
   $('optLog').innerHTML = Array.from({ length: 11 }, (_, v) => btn(String(v), !!cur && cur.v === v, `data-log="${v}"`, 'Molestia ' + v)).join('');
   $('pauseEx').innerHTML = exList(['extension-pie', 'traslado-peso', 'retraccion']);
   drawChart(); drawPause(); NAV.mark();
@@ -518,7 +526,7 @@ $('plan').addEventListener('click', e => {
     return;
   }
   if (t.dataset.phase) st.phase = t.dataset.phase;
-  else if (t.dataset.day) { const i = +t.dataset.day; st.days = st.days.includes(i) ? st.days.filter(x => x !== i) : [...st.days, i].sort(); }
+  else if ('turn' in t.dataset) PLAN.setBlock(st, PLAN.iso(now), t.dataset.turn || null);
   else if (t.dataset.worse) st.worse = t.dataset.worse === '1' ? PLAN.iso(now) : null;
   else if (t.dataset.log) { const v = +t.dataset.log, w = PLAN.weekOf(now), cur = st.log.find(x => x.week === w); PLAN.setLog(st, w, cur && cur.v === v ? null : v); }
   else if (t.id === 'pauseBtn') st.pause = Date.now();

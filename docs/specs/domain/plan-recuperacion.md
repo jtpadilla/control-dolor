@@ -4,7 +4,7 @@ Hay un único plan para la espalda (T12) y la cadera: para el usuario es un solo
 
 Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientativas. La fase es una sola: se avanza cuando las dos zonas cumplen el criterio, así que la que va peor marca el ritmo. En todas las fases: caminar 20–30 min a diario.
 
-| Fase | Semanas | Diario | Días de bloque (3 por semana) | Criterio para avanzar |
+| Fase | Semanas | Diario | Días de bloque (unos 3 por semana) | Criterio para avanzar |
 |---|---|---|---|---|
 | 1. Calmar y descargar | 1–2 | Movilidad, estiramientos y descarga de cadera | — | Menos molestia y más soltura, en la espalda y en la cadera |
 | 2. Estabilizar | 3–4 | Movilidad, estiramientos y descarga de cadera | Bloque de espalda o bloque de cadera, alternando | Técnica controlada y sin dolor |
@@ -43,9 +43,11 @@ Se pasa de fase cuando baja la molestia, no por fecha. Las semanas son orientati
 
 Un día de bloque es un día en el que, además de lo diario, se hace un bloque de estabilidad y fuerza. Se llama así, y no «día de fuerza», porque el contenido cambia con la fase: en la fase 2 el bloque de espalda es solo de estabilidad. Es el único término que usa la app.
 
-Los bloques se alternan: un día el de espalda, el siguiente el de cadera. Así cada sesión dura unos 30 min y no más de una hora.
+No hay días fijos de la semana: cada día el usuario decide si es solo lo diario o si hace un bloque, y cuál. Los días fijos resultaban rígidos; lo que importa es hacer unos 3 bloques por semana y dejar al menos un día de descanso entre dos.
 
-- La alternancia sigue de una semana a otra: con 3 días salen espalda-cadera-espalda una semana y cadera-espalda-cadera la siguiente. Con 4 días salen 2 de cada.
+Los bloques se alternan: una vez el de espalda, la siguiente el de cadera. Así cada sesión dura unos 30 min y no más de una hora. La alternancia es una recomendación: el usuario puede repetir bloque si quiere.
+
+- La alternancia sigue de una semana a otra: con 3 bloques salen espalda-cadera-espalda una semana y cadera-espalda-cadera la siguiente.
 - La abducción de lado y la almeja se turnan: una en cada día de cadera.
 - El puente (y en la fase 3 la plancha lateral) está en los dos bloques.
 

@@ -9,7 +9,7 @@
   const GLUTEO = ['puente-miniband', 'abduccion-lateral', 'monster-walk', 'almeja'];
 
   // Un único plan para espalda (T12) y cadera. daily: todos los días.
-  // back y hip: los dos bloques de los días de bloque, que se alternan.
+  // back y hip: los dos bloques de los días de bloque. Cada día se elige si toca bloque y cuál.
   const F3 = { daily: [...BASE, 'marcha'], back: [...ESTAB, ...FUERZA], hip: [...GLUTEO, 'rdl-unipodal', 'plancha-lateral'] };
   const PHASES = {
     1: { name: 'Calmar y descargar', weeks: 'semanas 1–2', daily: [...MOV, 'extension-toalla', 'psoas', 'lateral-pie', ...TRAC, 'deslizamiento-ciatico'], back: [], hip: [], next: 'Menos molestia y más soltura, en la espalda y en la cadera.' },
@@ -24,7 +24,9 @@
   const zone = id => Z_BOTH.includes(id) ? 'Espalda y cadera' : Z_HIP.includes(id) ? 'Cadera' : 'Espalda';
 
   const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-  const DEF = { phase: '1', days: [0, 2, 4], log: [], worse: null, pause: null };
+  // blocks: los días en los que se ha elegido bloque, [{ date: 'AAAA-MM-DD', turn: 'back' | 'hip' }], por fecha
+  const DEF = { phase: '3', blocks: [], log: [], worse: null, pause: null };
+  const LABEL = { back: 'Bloque de espalda', hip: 'Bloque de cadera' };
 
   // Estados guardados cuando había dos planes (back y hip): la fase única es la más baja de las dos
   function migrate(st) {
@@ -32,37 +34,61 @@
       const b = ORDER.indexOf(String(st.back)), h = ORDER.indexOf(String(st.hip));
       st.phase = b < 0 ? DEF.phase : ORDER[h < 0 ? b : Math.min(b, h)];
     }
-    delete st.back; delete st.hip;
+    // days: de cuando los días de bloque eran días fijos de la semana
+    delete st.back; delete st.hip; delete st.days;
+    if (!Array.isArray(st.blocks)) st.blocks = [];
+    st.blocks = st.blocks.filter(e => e && typeof e.date === 'string' && LABEL[e.turn]);
     return st;
   }
-  // d: 0 = lunes … 6 = domingo. wk: número de semana (weekIndex), para que la alternancia siga de una semana a otra.
-  function dayPlan(st, d, wk = 0) {
-    const ph = PHASES[st.phase] || PHASES[1], hasDays = ph.back.length > 0;
-    const days = st.days.slice().sort((x, y) => x - y), idx = days.indexOf(d), n = wk * days.length + idx;
-    // Los días de bloque alternan los bloques: uno de espalda, el siguiente de cadera
-    const turn = idx < 0 || !hasDays ? null : n % 2 === 0 ? 'back' : 'hip';
+  // Bloque elegido para una fecha (AAAA-MM-DD): 'back', 'hip' o null si es solo lo diario
+  function turnOf(st, date) {
+    const e = st.blocks.find(x => x.date === date);
+    return e ? e.turn : null;
+  }
+  // Elige el bloque de una fecha; turn null lo quita. Se guardan los 60 últimos.
+  function setBlock(st, date, turn) {
+    const l = st.blocks.filter(e => e.date !== date);
+    if (LABEL[turn]) l.push({ date, turn });
+    l.sort((a, b) => a.date < b.date ? -1 : 1);
+    st.blocks = l.slice(-60);
+  }
+  // Último bloque anterior a una fecha, o null
+  function lastBlock(st, date) {
+    const l = st.blocks.filter(e => e.date < date);
+    return l.length ? l[l.length - 1] : null;
+  }
+  // Los bloques se alternan: toca el contrario del último (el de espalda si no hay ninguno)
+  function nextTurn(st, date) {
+    const l = lastBlock(st, date);
+    return l && l.turn === 'back' ? 'hip' : 'back';
+  }
+  // Qué toca en una fecha (AAAA-MM-DD), según el bloque elegido para ese día
+  function dayPlan(st, date) {
+    const ph = PHASES[st.phase] || PHASES[3], hasDays = ph.back.length > 0;
+    const turn = hasDays ? turnOf(st, date) : null;
     let list = turn ? ph[turn].slice() : [];
     // Abducción de lado y almeja trabajan lo mismo (glúteo medio): una en cada día de cadera
-    if (list.includes('abduccion-lateral') && list.includes('almeja'))
-      list = list.filter(id => id !== (((n - 1) / 2) % 2 === 0 ? 'almeja' : 'abduccion-lateral'));
-    return { daily: ph.daily, days: list, strengthDay: list.length > 0, turn, walk: true, hasDays };
+    if (list.includes('abduccion-lateral') && list.includes('almeja')) {
+      const n = st.blocks.filter(e => e.turn === 'hip' && e.date < date).length;
+      list = list.filter(id => id !== (n % 2 === 0 ? 'almeja' : 'abduccion-lateral'));
+    }
+    return { daily: ph.daily, days: list, strengthDay: list.length > 0, turn, label: turn ? LABEL[turn] : null, walk: true, hasDays };
   }
   // Resumen de lo que se hace todos los días, igual de lunes a domingo
   function dailySummary(st) {
-    const p = PHASES[st.phase] ? st.phase : '1';
+    const p = PHASES[st.phase] ? st.phase : '3';
     return ['Movilidad y estiramientos', p === '1' || p === '2' ? 'Descarga de cadera' : 'Marcha', 'Caminar 20–30 min'];
   }
-  // Lo que se añade un día concreto (bloque), o null si es solo lo diario
-  function dayExtra(st, d, wk = 0) {
-    const p = dayPlan(st, d, wk);
-    if (!p.strengthDay) return null;
-    return p.turn === 'hip' ? 'Bloque de cadera' : 'Bloque de espalda';
-  }
-  // Número de semana correlativo (cambia cada lunes, hora local)
-  function weekIndex(date) {
+  // Las siete fechas (AAAA-MM-DD) de la semana de una fecha, de lunes a domingo
+  function weekDates(date) {
     const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 6048e5);
+    return DAYS.map(() => { const s = iso(d); d.setDate(d.getDate() + 1); return s; });
+  }
+  // Días enteros entre dos fechas AAAA-MM-DD
+  function daysBetween(a, b) {
+    const t = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+    return Math.round((t(b) - t(a)) / 864e5);
   }
   // Lunes de la semana de una fecha, como AAAA-MM-DD (hora local)
   function weekOf(date) {
@@ -97,6 +123,6 @@
     return { min, due: min >= 30, late: min >= 45 };
   }
 
-  const api = { PHASES, ORDER, DAYS, DEF, zone, migrate, dayPlan, dailySummary, dayExtra, weekIndex, weekOf, iso, dow, setLog, advice, pauseState };
+  const api = { PHASES, ORDER, DAYS, DEF, LABEL, zone, migrate, turnOf, setBlock, lastBlock, nextTurn, dayPlan, dailySummary, weekDates, daysBetween, weekOf, iso, dow, setLog, advice, pauseState };
   if (typeof module !== 'undefined') module.exports = api; else G.PLAN = api;
 })(this);
